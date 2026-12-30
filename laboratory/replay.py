@@ -109,12 +109,46 @@ def evaluate(sources, questions, forecasts, targets):
     return dict(budget=BUDGET, scores=scores, cases=cases)
 
 
-def run(variant=None):
+def run(variant=None, *, at=None):
     sources = read_rows("sources.csv", ["at", "parent", "text"])
     questions = read_rows("questions.csv", ["at", "question"])
     forecasts = predict(sources, questions, variant)
     targets = read_rows("targets.csv", ["at", "wanted", "obsolete", "why"])
-    return evaluate(sources, questions, forecasts, targets)
+    result = evaluate(sources, questions, forecasts, targets)
+    if at is None:
+        return result
+
+    # Focus only after scoring. Include missed targets alongside the actual picks.
+    case = next((c for c in result["cases"] if c["at"] == at), None)
+    if case is None:
+        raise ValueError(f"No question at {at}. Choose from {', '.join(map(str, questions))}.")
+    ticks = {case["wanted"], case["obsolete"]}
+    for picks in case["picks"].values():
+        ticks.update(picks)
+    evidence = [dict(at=t, parent=int(parent) if parent else None, text=text)
+                for t, (parent, text) in sources.items() if t in ticks]
+    return dict(case, sources=evidence)
+
+
+def marked(case, tick):
+    suffix = "+" if tick == case["wanted"] else "!" if tick == case["obsolete"] else ""
+    return f"{tick}{suffix}"
+
+
+def pick_text(case, picks):
+    return " ".join(marked(case, tick) for tick in picks) or "-"
+
+
+def show_case(case):
+    print(f"Question at {case['at']} | {case['question']}")
+    print("Picks are source ticks. + wanted, ! obsolete, - no picks.\n")
+    for name, picks in case["picks"].items():
+        print(f"{name:<9} {pick_text(case, picks)}")
+    print("\nSources picked or named in the answer key")
+    for source in case["sources"]:
+        reply = f" (reply to {source['parent']})" if source["parent"] else ""
+        print(f"{marked(case, source['at']):>4}  {source['text']}{reply}")
+    print(f"\nAnswer key | {case['why']}")
 
 
 def show(result):
@@ -125,11 +159,7 @@ def show(result):
     print("Picks are source ticks. + wanted, ! obsolete, - no picks. No + means a miss.\n")
     print("Ask Want Old  " + "".join(f"{name:<14}" for name in scores).rstrip())
     for c in cases:
-        def mark(t):
-            return "+" if t == c["wanted"] else "!" if t == c["obsolete"] else ""
-
-        cells = [" ".join(f"{t}{mark(t)}" for t in picks) or "-"
-                 for picks in c["picks"].values()]
+        cells = [pick_text(c, picks) for picks in c["picks"].values()]
         print(f"{c['at']:>3} {c['wanted']:>4} {c['obsolete'] or '-':>3}  "
               + "".join(f"{cell:<14}" for cell in cells).rstrip())
     print("\nMethod    First   Hit@3   Stale   Used")
@@ -140,13 +170,23 @@ def show(result):
     print("Use --json for questions and reasons, --variant to try replies first.")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", action="store_true", help="add the replies_first rule")
-    parser.add_argument("--json", action="store_true", help="show all picks and answer rationales")
-    args = parser.parse_args()
-    result = run(replies_first if args.variant else None)
+    parser.add_argument("--at", type=int, metavar="TICK", help="inspect one question and its source text")
+    parser.add_argument("--json", action="store_true", help="show picks and answer rationales as JSON")
+    args = parser.parse_args(argv)
+    try:
+        result = run(replies_first if args.variant else None, at=args.at)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.json:
         print(json.dumps(result, indent=2))
+    elif args.at is not None:
+        show_case(result)
     else:
         show(result)
+
+
+if __name__ == "__main__":
+    main()

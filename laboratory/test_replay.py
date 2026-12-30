@@ -1,4 +1,7 @@
 """Offline protocol checks. Run with unittest discovery from the Spark directory."""
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+import json
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -7,6 +10,51 @@ from hiveapp.recall_policy import Recall, Source
 
 
 class Protocol(TestCase):
+    def test_one_question_keeps_rankings_and_shows_each_source_once(self):
+        baseline = replay.run(replay.replies_first)
+        expected = next(c for c in baseline["cases"] if c["at"] == 9)
+        out = StringIO()
+        with redirect_stdout(out):
+            replay.main(["--variant", "--at", "9", "--json"])
+        case = json.loads(out.getvalue())
+        sources = case.pop("sources")
+        self.assertEqual(case, expected)
+        ticks = {case["wanted"], case["obsolete"]}
+        for picks in case["picks"].values():
+            ticks.update(picks)
+        self.assertEqual([s["at"] for s in sources], sorted(ticks))
+        self.assertTrue(all(s["at"] < case["at"] for s in sources))
+        correction = next(s for s in sources if s["at"] == case["wanted"])
+        self.assertEqual(correction["parent"], case["obsolete"])
+        self.assertIn("woven liner", correction["text"])
+
+    def test_one_question_shows_both_labels_even_if_every_method_misses(self):
+        notes = {10: ("", "Blue paint"), 30: ("10", "Yellow"), 40: ("", "Later advice")}
+        questions = {40: ("Which colour?",)}
+        targets = {40: ("30", "10", "Yellow passed the test.")}
+        self.enterContext(patch.object(replay, "read_rows", side_effect=[notes, questions, targets]))
+        self.enterContext(patch.object(replay, "predict", return_value={40: {"Graph": []}}))
+        out = StringIO()
+        with redirect_stdout(out):
+            replay.main(["--at", "40"])
+        text = out.getvalue()
+        self.assertIn("Which colour?", text)
+        self.assertRegex(text, r"Graph\s+-")
+        self.assertRegex(text, r"10!\s+Blue paint")
+        self.assertRegex(text, r"30\+\s+Yellow \(reply to 10\)")
+        self.assertIn("Yellow passed the test.", text)
+        self.assertNotIn("Later advice", text)
+
+    def test_at_requires_a_question_tick(self):
+        for tick in ("0", "8", "32"):
+            error = StringIO()
+            with self.subTest(tick=tick), redirect_stderr(error):
+                with self.assertRaises(SystemExit) as exc:
+                    replay.main(["--at", tick])
+                self.assertEqual(exc.exception.code, 2)
+                self.assertIn(f"No question at {tick}", error.getvalue())
+                self.assertIn("6, 7, 9", error.getvalue())
+
     def test_only_earlier_text_and_links_reach_the_ranker(self):
         # Sparse ticks make it possible to spot a leaked clock or a bad ID mapping.
         notes = {10: ("", "Blue paint"), 20: ("10", "Yellow"),

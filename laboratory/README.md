@@ -18,7 +18,15 @@ Each row shows a question time, the wanted source, an obsolete source if there i
 - At **12** the search terms find a report of clumping at 10. Chimera also recovers the earlier funnel setup at 9 through the reply link.
 - At **25** even the right topic is elusive. The question calls it an artificial blizzard jam. The answer at 20 describes a wider chute clearing a blockage. All four miss.
 
-For the exact wording, reasons and raw rankings, run `python -I -B -S laboratory/replay.py --json`. The output uses source ticks so you can look up each pick in [sources.csv](sources.csv).
+To see why a hit can still mislead, pick a tick from the **Ask** column.
+
+```sh
+python -I -B -S laboratory/replay.py --at 9 --variant
+```
+
+The variant shows `7+ 2! 1`. Read the liner correction at 7 alongside the old felt advice at 2. Each source picked by a method or named in the answer key appears once, with its reply link when available. Try `--at 25` to see the answer everyone missed. The full log is scored before the display narrows to one question.
+
+Use `--json` for all questions, rankings, reasons and scores. With `--at 9 --json` you get one case with a `sources` list containing each tick, parent and text. [sources.csv](sources.csv) contains the complete history.
 
 ### Reference run
 
