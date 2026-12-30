@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="account">
+  <div class="auth-sky">
+    <canvas data-sky aria-hidden="true"></canvas>
+    <div class="auth-project"><span class="spark-mark" aria-hidden="true"></span>Spark</div>
+    <div class="auth-caption">
+      <strong>Work in orbit.</strong>
+      <p>Follow an idea from the first question to the people and decisions that shaped it.</p>
+    </div>
+  </div>
+  <section class="auth-form">
+    <div class="eyebrow">{% if purpose == 'setup' %}First launch{% elif purpose == 'join' %}Team invitation{% elif purpose == 'password' %}Your account{% else %}Private workspace{% endif %}</div>
+    <h1>{{ heading }}</h1>
+    {% if purpose == 'setup' %}
+      <p class="auth-intro">You’ll own this workspace. Invite your team once you’re inside.</p>
+    {% elif purpose == 'join' %}
+      <p class="auth-intro">Enter the code your host sent you. Choose a username your team will recognise.</p>
+    {% elif purpose == 'password' %}
+      <p class="auth-intro">Signed in as <strong>{{ user.username }}</strong>. Changing your password signs you out on other devices.</p>
+    {% endif %}
+    {% if locked %}
+    <p class="error" role="alert">Too many attempts. Wait ten minutes before trying again.</p>
+    {% else %}
+    <form method="post" class="stack">
+      {% csrf_token %}
+      {% if purpose == 'password' %}<input type="text" autocomplete="username" value="{{ user.username }}" hidden readonly>{% endif %}
+      {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% if purpose == "join" %}
+        <label>Invitation code<input name="code" required maxlength="100" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+      {% endif %}
+      {% for field in form %}
+        <div class="account-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.name == "password1" or field.name == "new_password1" %}<small id="{{ field.id_for_label }}_helptext">Use at least 12 characters. Avoid common passwords and personal details.</small>
+          {% elif field.name == 'workspace' %}<small id="{{ field.id_for_label }}_helptext">This name appears at the top of your team’s Galaxy.</small>
+          {% elif field.name == 'username' and purpose != 'login' %}<small id="{{ field.id_for_label }}_helptext">Letters, numbers and @ . + - _</small>
+          {% elif field.name == 'password2' or field.name == 'new_password2' %}<small class="sr-only" id="{{ field.id_for_label }}_helptext">Enter the same password again.</small>{% endif %}
+          {% if field.errors %}<div role="alert">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="auth-submit">{% if purpose == 'login' %}Sign in{% elif purpose == 'setup' %}Create workspace{% elif purpose == 'password' %}Save new password{% else %}Create account{% endif %}
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </button>
+    </form>
+    {% endif %}
+    {% if purpose == 'login' %}<a class="auth-switch" href="{% url 'join' %}">Join with an invitation</a>
+    {% elif purpose == 'password' %}<a class="auth-switch" href="{% url 'team' %}">Back to Team</a>
+    {% elif purpose == 'join' %}<a class="auth-switch" href="{% url 'login' %}">Back to sign in</a>{% endif %}
+  </section>
+</div>
+{% endblock %}

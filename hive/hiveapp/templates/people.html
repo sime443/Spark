@@ -1,0 +1,6 @@
+<fieldset class="people">
+  <legend>Participating members</legend>
+  {% for person in members %}
+    <label><input type="checkbox" name="participants" value="{{ person.pk }}" {% if not error or person.pk|stringformat:"s" in selected_people %}checked{% endif %}> {{ person.username }}</label>
+  {% endfor %}
+</fieldset>

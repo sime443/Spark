@@ -1,0 +1,33 @@
+<div class="peer-thread" data-peer-stage="{{ peer.stage }}">
+  <div class="peer-heading"><strong>Peer check</strong><span>{{ peer.stage }}</span></div>
+  <div class="peer-by">
+    {% if peer.mode == "member" %}{{ peer.requested_by.username }} · Member
+    {% elif peer.mode == "history" %}History check · Rule-based
+    {% else %}{{ peer.get_mode_display }} · AI queue{% endif %}
+  </div>
+  {% if peer.question %}
+    <p class="peer-question">{{ peer.question }}</p>
+    <p class="peer-basis">{{ peer.basis }}</p>
+  {% elif item.decision == 'pending' %}
+    <p>Waiting for a local operator to connect the peer. No model runs in the background.</p>
+  {% else %}<p>Returned before the peer responded.</p>{% endif %}
+  {% if peer.sources %}
+    <details class="peer-sources"><summary>Evidence at the time of the check · {{ peer.sources|length }}</summary>
+    {% for ref in peer.sources %}<div>
+      <b>#{{ ref.task }} · {{ ref.kind }} · Result #{{ ref.result }}</b>
+      <p>{{ ref.summary }}</p><small>{{ ref.reason }}</small>
+      {% if ref.prior_question %}<p>Earlier question · {{ ref.prior_question }}</p><small>Reviewer · {{ ref.review_note }}</small>{% endif %}
+    </div>{% endfor %}</details>
+  {% endif %}
+  {% if peer.answered %}
+    <div class="peer-reply">
+      <div class="peer-by">{{ item.author.username }} · {{ peer.get_position_display }}</div>
+      <p>{{ peer.answer }}</p>
+      <b>Recheck</b><p>{{ peer.evidence }}</p>
+    </div>
+  {% elif peer.stage == "Cancelled" %}
+    <small>The operator handoff was cancelled. A reviewer can request changes for a fresh check.</small>
+  {% elif peer.asked and item.decision == "pending" %}
+    <small>Waiting for {{ item.author.username }} to recheck the original claim.</small>
+  {% endif %}
+</div>

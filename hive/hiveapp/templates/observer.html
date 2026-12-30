@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Observer{% endblock %}
+{% block assets %}
+<link rel="stylesheet" href="{% url 'asset' 'observer.css' %}">
+<script type="module" src="{% url 'asset' 'observer.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div id="ob" data-feed="{% url 'observer_data' %}">
+  <div class="ob-top">
+    <div><a class="ob-back" href="/">← Back to Spark</a><h1>Observer</h1></div>
+    <div class="ob-health"><b id="ob-signal" role="status">Connecting</b><span id="ob-stamp">Private · Read only</span></div>
+  </div>
+  <noscript>Enable JavaScript to see the live board.</noscript>
+  <div id="ob-dashboard" hidden>
+    <div class="ob-ribbon">
+      <div class="ob-count"><div class="ob-eyebrow">Accepted work</div><div id="ob-counts"></div></div>
+      <div class="ob-rail"><div class="ob-scale"><span>First task</span><span>Latest task</span></div>
+      <div id="ob-dots" role="group" aria-label="Tasks by number"></div>
+      <div id="ob-filter" role="group" aria-label="Filter by status"></div></div>
+    </div>
+    <section class="ob-match" aria-label="Blind comparison">
+      <div class="ob-matchbar">
+        <div class="ob-intro">
+          <div class="ob-gtitle"><i class="ob-orbits" aria-hidden="true"></i><h2>Graph <span>vs</span> Graph + Chimera</h2></div>
+          <p id="ob-paired" class="ob-muted"></p>
+        </div>
+        <div class="ob-actions">
+          <button type="button" class="outline" id="ob-next" hidden>Next disagreement ↓</button>
+          <button type="button" class="outline" aria-expanded="false" aria-controls="ob-reveal ob-stats" id="ob-show">Reveal picks</button>
+        </div>
+      </div>
+      <div id="ob-stats" hidden></div>
+    </section>
+    <div class="ob-columns">
+      <div class="ob-flow">
+        <div class="ob-toolbar"><h2>Work in Spark</h2><input id="ob-search" type="search" autocomplete="off" placeholder="Find task or person" aria-label="Find task or person"></div>
+        <div class="ob-tabs" role="group" aria-label="Activity period"><button data-scope="all" aria-pressed="true">All work</button><button data-scope="recent" aria-pressed="false">Since observation</button><span id="ob-total"></span></div>
+        <div id="ob-list" role="group" aria-label="Task activity"></div>
+      </div>
+      <aside class="ob-side" aria-label="Selected task and observations">
+        <div class="ob-card" id="ob-detail"></div>
+        <div class="ob-card ob-graph" id="ob-reveal" hidden></div>
+        <details class="ob-note"><summary>How observation works</summary>
+          <p id="ob-start"></p>
+          <p>Each predictor sees a separate copy of the same tasks and links. Each can suggest one accepted solution or pass. Graph ranks titles and previous uses. Graph + Chimera also checks whether related accepted work supports a match. Branches, votes and people’s names carry no weight in that family.</p>
+          <p>A task enters the comparison on its first unfinished snapshot. The picks stay fixed. Only a new source explicitly linked later, available to both at the time, counts. A task scores once for each side that matched any such link. Scores can change until the task closes. Tasks without a qualifying link stay unscored.</p>
+          <p>A recorded link shows what someone used. A different suggestion could still work better. Opening picks may influence later choices. The original Graph predictions and queue are separate from the comparison.</p>
+          <p>The queue comparison uses a fixed rule. It picks the oldest review, then work in progress, then open work. A new task or change of status starts another round. Changes between two checks appear together.</p>
+          <p>Spark checks about every three seconds while the server runs. The local record keeps task numbers, states, links, picks and times. It excludes names, messages, files and drafts. No external model runs.</p>
+        </details>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% if peer_brief %}<details class="peer-brief">
+  <summary>Prepare a prompt for your AI</summary>
+  <p>Review and remove anything private before sharing. You decide what to submit.</p>
+  <textarea aria-label="Prompt for your AI" rows="6" spellcheck="false">{{ peer_brief }}</textarea>
+  <button type="button" class="secondary" data-copy-brief>Copy prompt</button>
+  <small role="status"></small>
+</details>{% endif %}

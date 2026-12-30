@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}{% if plan.single %}Check past work{% elif new_project %}Plan project{% else %}Draft split{% endif %}{% endblock %}
+{% block assets %}
+<link rel="stylesheet" href="{% url 'asset' 'planner.css' %}">
+<script defer src="{% url 'asset' 'planner.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div class="planner{% if plan.single %} plan-single{% endif %}">
+  <div class="plan-nav">
+    <a href="{% url 'board' %}{% if parent.parent_id %}?focus={{ parent.pk }}{% endif %}">← Workspace</a>
+    {% if stage != 'denied' %}<ol aria-label="Planning steps">
+      <li {% if stage == 'write' %}aria-current="step"{% endif %}>1 &nbsp; Brief</li>
+      <li {% if stage == 'edit' %}aria-current="step"{% endif %}>2 &nbsp; Tasks</li>
+      <li {% if stage == 'review' %}aria-current="step"{% endif %}>3 &nbsp; Review</li>
+    </ol>{% endif %}
+  </div>
+  {% if stage == "denied" %}
+    <h1>Plan unavailable</h1>
+  {% elif stage == "write" %}
+    <div class="plan-intro">
+      <p class="plan-kicker">Structured Graphing &nbsp; / &nbsp; 0.20</p>
+      <h1>{% if new_project %}What do you want to build?{% else %}Split “{{ parent.title }}”{% endif %}</h1>
+      <p>Describe the project or paste a checklist. Spark will check for earlier work before you create tasks.</p>
+    </div>
+    {% if issues %}<section class="plan-issues" role="alert">
+      <h2>Check the brief</h2>{% for issue in issues %}<p>{{ issue }}</p>{% endfor %}
+    </section>{% endif %}
+    <form method="post" class="plan-grid" autocomplete="off">
+      {% csrf_token %}
+      <div class="plan-panel plan-brief">
+        <label for="brief">Project brief</label>
+        <textarea id="brief" name="brief" rows="9" maxlength="4000" required placeholder="Build a reading list. Add search. Try two layouts. Never upload my books. Maybe add tags later.">{{ brief }}</textarea>
+        <div class="plan-buttons">
+          <small>Only confirmed tasks and checks are shared.</small>
+          <button name="action" value="draft">Draft tasks &nbsp; →</button>
+        </div>
+      </div>
+      <aside class="plan-guide">
+        <h2>Give the plan some structure</h2>
+        <div><b>Compare ideas</b><p>“Try two layouts: cards and table” creates two approaches and a comparison task.</p></div>
+        <div><b>Set a limit</b><p>“Never upload files” goes into every completion check.</p></div>
+        <div><b>Leave room for later</b><p>“Maybe add tags” stays unchecked.</p></div>
+        {% if new_project %}<a href="{% url 'planner' %}?example=reading" id="plan-example">Try the reading list example →</a>{% endif %}
+      </aside>
+    </form>
+  {% else %}
+    <div class="plan-intro">
+      <p class="plan-kicker">{% if plan.single %}Check past work{% elif new_project %}New project{% else %}Task #{{ parent.pk }} &nbsp; / &nbsp; {{ parent.title }}{% endif %}</p>
+      {% if stage == "edit" %}
+        <h1>{% if plan.single %}Check for a match{% else %}Choose the work{% endif %}</h1>
+        <p>Open a match to inspect it. You decide what to reuse or create.</p>
+        {% if notice %}<p role="status" class="history-note">{{ notice }}</p>{% endif %}
+      {% else %}
+        <h1>{% if not count %}Reuse existing work{% elif only_branches %}Review branches{% else %}{{ project|default:parent.title }}{% endif %}</h1>
+        <p>{% if count %}Create {{ count }} task{{ count|pluralize }} visible to the workspace. {% if plan.assignee %}Assign to {{ plan.assignee }}.{% else %}Leave open for contributors.{% endif %}{% else %}No new tasks or projects will be created.{% endif %} {% if plan.reuse_count %}Use {{ plan.reuse_count }} existing result{{ plan.reuse_count|pluralize }} as they stand.{% endif %}</p>
+      {% endif %}
+    </div>
+    <form method="post" autocomplete="off" class="plan-grid" id="plan-form">
+      {% csrf_token %}<input type="hidden" name="ticket" value="{{ ticket }}">
+      <aside class="plan-sidebar">
+        <div class="plan-panel">
+          {% if stage == 'edit' and new_project and not plan.single %}
+            <label>Project name<input name="name" maxlength="80" required value="{{ plan.name }}"></label>
+          {% endif %}
+          {% if stage == "edit" %}
+            {% if not plan.single %}
+              <h2>Original brief</h2>
+              <p class="plan-source">{{ brief }}</p>
+              <button type="submit" class="secondary" form="rewrite-form" name="action" value="rewrite">Rewrite brief</button>
+            {% endif %}
+            <h2>How matches work</h2>
+            <p>Review up to three accepted solutions. Active tasks appear separately as possible branches.</p>
+            <p><b>Reuse</b> opens an accepted result without adding a task. <b>Extend</b> creates a linked task for the remaining work.</p>
+            <p><b>Branch</b> tries an alternative in the original task’s project. <b>Create new</b> keeps the task independent.</p>
+            {% if not plan.single %}<small>Comparison groups stay together. You can extend a result within a group.</small>{% endif %}
+          {% else %}
+            <h2>What will be saved</h2>
+            <p>New work includes the selected titles, checks and constraints. Reuse leaves the original task unchanged.</p>
+            <p>Spark records the confirmed choice, ranking method and task and result IDs for comparison. It keeps no separate copy of the brief.</p>
+          {% endif %}
+          {% if plan.rules %}
+            <h2>Shared constraints</h2>
+            <small>Added to every selected completion check</small>
+            <ul>{% for rule in plan.rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if not new_project and stage == 'review' and count %}
+            {% if parent.state == 'group' %}<p>Saving adds tasks to group #{{ parent.pk }}.</p>
+            {% else %}<p>Saving will turn task #{{ parent.pk }} into a group and release its current assignment.</p>{% endif %}
+          {% endif %}
+        </div>
+      </aside>
+      <div class="plan-list">
+        {% if stage == 'edit' and not plan.single %}<div class="plan-buttons plan-count">
+          <strong aria-live="polite" id="plan-count">{{ plan.tasks|length }} suggestion{{ plan.tasks|length|pluralize }}</strong>
+          <small>Keep each comparison together.</small>
+        </div>{% endif %}
+        {% for task in plan.tasks %}{% if task.included or stage == 'edit' %}
+          <article id="card-{{ forloop.counter }}" class="plan-task plan-panel{% if task.group %} plan-trial{% endif %}">
+            {% if stage == 'edit' and plan.single %}
+              <input type="checkbox" hidden checked name="include_0" value="yes" data-group="0">
+              <small>{{ plan.name|default:parent.title }}{% if plan.assignee %} · Assign to {{ plan.assignee }}{% endif %}</small>
+            {% else %}
+            <div class="plan-buttons">
+              {% if stage == 'edit' %}
+                <label class="plan-include"><input type="checkbox" name="include_{{ forloop.counter0 }}" value="yes" data-group="{{ task.group }}" {% if task.included %}checked{% endif %}> Include task {{ forloop.counter }}</label>
+              {% else %}
+                <h2><small>{{ forloop.counter }} &nbsp; / &nbsp;</small>{{ task.title }}</h2>
+              {% endif %}
+              {% if task.optional %}<span class="plan-chip optional">Optional</span>
+              {% elif task.comparison %}<span class="plan-chip">Compare results</span>
+              {% elif task.alternative %}<span class="plan-chip">Alternative to task {{ task.group }}</span>
+              {% elif task.group %}<span class="plan-chip">First approach</span>{% endif %}
+            </div>
+            {% endif %}
+            {% if stage == 'edit' %}
+              <label>Title<input name="title_{{ forloop.counter0 }}" value="{{ task.title }}" maxlength="160"></label>
+              <label>Done when<textarea name="criteria_{{ forloop.counter0 }}" rows="2" maxlength="2000">{{ task.criteria }}</textarea></label>
+              {% if not plan.single %}<small>From the brief &nbsp; “{{ task.quote }}”</small>{% endif %}
+              {% include "history_choices.html" with index=forloop.counter0 number=forloop.counter %}
+            {% else %}
+              <p class="history-review"><b>{{ task.label }}</b>{% if task.selected %} · <a href="/?focus={{ task.selected.id }}" target="_blank" rel="noopener">#{{ task.selected.id }} {{ task.selected.title }}</a>{% if task.selected.result %} · Result #{{ task.selected.result }}{% endif %}{% endif %}</p>
+              {% if task.mode == "reuse" %}<small>No new task. Check the original result against your constraints.</small>
+              {% else %}{% if task.mode == "branch" %}<small>Original project · {{ task.selected.project|default:parent.title }}</small>{% endif %}<p class="plan-source">{{ task.criteria }}</p>{% endif %}
+            {% endif %}
+          </article>
+        {% endif %}{% endfor %}
+        <div class="plan-footer plan-panel">
+          {% if stage == "edit" %}
+            <p>Nothing has been saved.{% if not plan.single %} Leave out any task you don't want to share.{% endif %}</p>
+            <button name="action" value="review">Review selection &nbsp; →</button>
+          {% else %}
+            {% if plan.permission %}<label class="plan-include"><input type="checkbox" required name="permission" value="yes"> I have permission to extend the selected results here.</label>{% endif %}
+            <label class="plan-include"><input type="checkbox" required name="confirm" value="yes"> I reviewed the matches, tasks and constraints.</label>
+            <div class="plan-buttons">
+              <button class="secondary" name="action" value="edit" formnovalidate>Edit tasks</button>
+              <button name="action" value="save">{% if count %}Create {{ count }} task{{ count|pluralize }}{% else %}Confirm reuse{% endif %}</button>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </form>
+    {% if stage == "edit" %}<form id="rewrite-form" method="post">
+      {% csrf_token %}<input type="hidden" name="ticket" value="{{ ticket }}">
+    </form>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

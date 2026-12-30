@@ -1,0 +1,8 @@
+# Keep committed text and checked-out text byte-identical on every platform.
+* text=auto eol=lf
+*.whl binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.gif binary
+*.mp4 binary

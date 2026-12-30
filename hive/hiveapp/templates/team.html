@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Team{% endblock %}
+{% block content %}
+<div class="team-home">
+  <a class="back-home" href="{% url 'board' %}">← Back to Galaxy</a>
+  <div class="team-heading">
+    <h1>Team</h1>
+    {% if user.has_usable_password %}<a href="{% url 'password_change' %}">Change password</a>{% endif %}
+  </div>
+  {% if password_changed %}
+    <p class="account-success" role="status">Password changed. You’re still signed in here. Your other sessions have ended.</p>
+  {% endif %}
+  <div class="team-panes">
+    <section class="team-roster" aria-labelledby="team-name">
+      <h2 id="team-name">Members <small>· {{ members|length }}</small></h2>
+      <ul class="team-list">
+        {% for person in members %}
+          <li>
+            <div class="team-name">
+              <span class="ws-avatar" aria-hidden="true">{{ person.username|first|upper }}</span>
+              <div>
+                <strong>{{ person.username }}</strong>
+                {% if person.is_staff %}<small>Owner</small>
+                {% elif person.last_name == 'AI' and not person.has_usable_password %}<small data-ai>AI contributor</small>
+                {% else %}<small>Contributor</small>{% endif %}
+              </div>
+            </div>
+            {% if user == person %}<small>You</small>
+            {% elif user.is_staff and not person.is_staff and person.has_usable_password %}
+              <details class="team-access">
+                <summary aria-label="Manage {{ person.username }}">Manage</summary>
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="member_id" value="{{ person.pk }}">
+                  <p>Suspend {{ person.username }}’s access? Their work stays here. You can restore access later.</p>
+                  <button class="secondary" name="action" value="suspend">Suspend access</button>
+                </form>
+              </details>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      {% if user.is_staff and suspended %}
+        <h3>Suspended</h3>
+        <ul class="team-list">
+          {% for member in suspended %}
+            <li>
+              <span>{{ member.username }}</span>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="member_id" value="{{ member.pk }}">
+                <button class="secondary" name="action" value="reactivate" aria-label="Restore access for {{ member.username }}">Restore access</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if not user.is_staff %}<p>Ask a workspace owner to invite someone new.</p>{% endif %}
+    </section>
+    {% if user.is_staff %}
+      <section class="invite-panel" aria-label="Invitations">
+        <h2>Invite a contributor</h2>
+        <p>Share the join address and a separate code with each person. A code works once and expires in two days.</p>
+        <div class="code-box"><span>Join address</span><a href="{{ join_url }}">{{ join_url }}</a></div>
+        {% if local_only %}<p><small>This address opens on this computer. Use a shared HTTPS address for teammates on other devices.</small></p>{% endif %}
+        {% if new_code %}
+          <label class="code-box" role="status">New invitation code
+            <input id="issued-code" readonly value="{{ new_code }}" spellcheck="false">
+            <small>Copy this code before leaving. You won’t see it again here.</small>
+          </label>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="ticket" value="{{ ticket }}">
+          <button name="action" value="invite">Create invitation</button>
+        </form>
+        {% if invitations %}
+          <h3>Pending invitations</h3>
+          <ul class="team-list">
+            {% for inv in invitations %}
+              <li><span>#{{ inv.pk }} · expires {{ inv.expires|date:"M j, H:i" }} UTC</span>
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="invite_id" value="{{ inv.pk }}">
+                  <button class="quiet" name="action" value="revoke" aria-label="Revoke invitation {{ inv.pk }}">Revoke</button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

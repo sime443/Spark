@@ -1,0 +1,65 @@
+.exchange {max-width:760px;margin:auto;padding-top:4px;overflow-wrap:anywhere}
+main:has(.exchange-grid) {max-width:960px}
+.exchange:has(.exchange-grid) {max-width:none}
+.exchange nav,.exchange .actions {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:14px}
+.exchange nav {margin-bottom:20px}
+.exchange nav a:last-child:not(:only-child) {margin-inline-start:auto}
+.exchange .eyebrow {margin-bottom:7px}
+.exchange h1 {margin-bottom:12px}
+.exchange h2 {display:flex;align-items:center;gap:9px;font-size:20px}
+.exchange h2 svg {width:21px;height:21px;fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.exchange :is(p:not(.eyebrow),small) {color:var(--muted)}
+.exchange .exchange-intro {max-width:66ch;font-size:16px;margin-bottom:24px}
+.exchange .exchange-foot {font-size:14px;margin-top:18px}
+.exchange .exchange-target {color:var(--ink);font-weight:550;margin-top:18px}
+.exchange .exchange-warning {padding:13px 17px;border-radius:10px;background:var(--soft);color:var(--emphasis)}
+.exchange .exchange-warning strong {color:var(--accent)}
+.exchange-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.exchange-panel {background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px)}
+.exchange-panel > :last-child {margin-bottom:0}
+.exchange-panel form,.exchange-raw {margin-top:20px}
+.exchange-panel label,.exchange-confirm label {color:var(--ink);font-size:14px}
+.exchange-panel :is(input:not([type="checkbox"]),button),.exchange-confirm button {min-height:44px}
+.exchange-panel input:not([type="checkbox"]) {font-size:16px}
+.exchange-panel input[readonly] {color:var(--muted)}
+.exchange-panel input[type="file"] {cursor:pointer;font-size:14px;max-width:100%}
+.exchange-panel input::file-selector-button {cursor:pointer;border:none;background:var(--wash);color:var(--text);border-radius:6px;padding:6px 9px;margin-right:10px}
+.exchange-panel #credit-help {margin-top:-10px;font-size:13px}
+.exchange-tasks,.receipt-list {padding:0;list-style:none;margin:0}
+.exchange-tasks a {display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-block:12px}
+.exchange-tasks a small {display:block;margin-bottom:2px;font:12px/1.5 var(--mono)}
+.exchange-tasks a bdi {font-weight:550}
+.exchange-tasks li:last-child a {padding-bottom:0}
+.exchange-recent {margin-top:22px}
+.exchange-recent summary {padding-block:8px}
+.exchange-recent .exchange-tasks {margin-top:8px}
+.exchange-data {display:grid;grid-template-columns:minmax(7rem,20%) minmax(0,1fr);margin:0;gap:14px 18px}
+.exchange-data dt {font-size:14px;color:var(--muted)}
+.exchange-data dd {margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.exchange summary {font-size:14px;color:var(--ink);padding-block:4px}
+.exchange summary:hover {color:var(--accent)}
+.exchange pre {margin:12px 0;padding:14px;background:var(--quiet);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.exchange code {display:block;font:13px/1.55 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.exchange-confirm {margin-top:22px}
+.exchange-confirm p {margin:0}
+.exchange-confirm label {display:flex;gap:10px;align-items:start;cursor:pointer;font-weight:450}
+.exchange-confirm input[type="checkbox"] {margin:3px 0}
+.exchange-confirm button {padding-inline:19px}
+#receipts {margin-top:28px}
+#receipts small {font-weight:400}
+.receipt-list details {padding:10px 0}
+.receipt-list summary span {margin-inline-end:12px}
+.receipt-list time {display:inline-block;font-size:13px;font-weight:400;color:var(--muted)}
+.receipt-list dl {padding:16px;background:var(--quiet);border-radius:10px;margin-top:8px}
+@media (max-width:700px) {
+  .exchange-grid {grid-template-columns:minmax(0,1fr)}
+  .exchange .exchange-intro {font-size:15px}
+}
+@media (max-width:510px) {
+  .exchange-data {grid-template-columns:minmax(0,1fr);gap:4px}
+  .exchange-data dd:not(:last-child) {margin-bottom:9px}
+  .exchange .actions button {width:100%}
+  .exchange .actions {justify-content:center}
+  .exchange .actions a {padding-block:5px}
+  .receipt-list time {display:block;margin-top:4px}
+}

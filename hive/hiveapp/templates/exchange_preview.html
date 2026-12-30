@@ -1,0 +1,66 @@
+{% extends "exchange_base.html" %}
+{% block title %}Preview {{ packet.type }} · Exchange{% endblock %}
+{% block panel %}
+<p class="eyebrow">Exchange · {% if task %}Export{% else %}Import{% endif %}</p>
+<h1>Preview {{ packet.type }}</h1>
+{% if task %}
+  <p class="exchange-intro">Check the packet contents below. Spark adds no notes, discussion, attachments or account details.</p>
+{% else %}
+  <p class="exchange-warning"><strong>Unverified sender.</strong> Check the file with the sender through a trusted channel. Anyone can choose a credit or alias.</p>
+{% endif %}
+{% if packet.type == "proposal" %}
+  <p class="exchange-target">
+    {% if task %}Local task #{{ task.pk }} · <bdi>{{ task.title }}</bdi>
+    {% else %}For task #{{ target.id }} · <bdi>{{ target.title }}</bdi>{% endif %}
+  </p>
+{% endif %}
+<section class="exchange-panel" aria-label="Packet contents">
+  <dl class="exchange-data">
+    <dt>Credit or alias</dt><dd><bdi>{{ packet.credit }}</bdi></dd>
+    {% if packet.type == "problem" %}
+      <dt>Task title</dt><dd><bdi>{{ packet.title }}</bdi></dd>
+      <dt>Done when</dt><dd dir="auto">{{ packet.criteria }}</dd>
+    {% else %}
+      <dt>Result type</dt><dd>{{ kind_label }}</dd>
+      <dt>Summary</dt><dd dir="auto">{{ packet.summary }}</dd>
+      <dt>Evidence</dt><dd dir="auto">{{ packet.evidence }}</dd>
+    {% endif %}
+  </dl>
+  <details class="exchange-raw">
+    <summary>Inspect packet IDs, JSON and checksum</summary>
+    <pre dir="ltr"><code>{{ json }}</code></pre>
+    <small>SHA-256 of the normalised JSON</small>
+    <code>{{ digest }}</code>
+  </details>
+</section>
+<form method="post" class="exchange-confirm stack" autocomplete="off">
+  {% csrf_token %}
+  <input type="hidden" name="ticket" value="{{ ticket }}">
+  {% if task %}
+    <p>Downloading creates a local receipt. You deliver the file yourself. Anyone with a copy can read it.</p>
+    <label>
+      <input type="checkbox" name="confirm" value="yes" required>
+      I have permission to share this credit and content. I checked for private details and secrets.
+    </label>
+    <div class="actions">
+      <button name="action" value="download">Download {{ packet.type }}</button>
+      <a href="{% url 'task_exchange' task.pk %}">Back to task and receipts</a>
+    </div>
+  {% else %}
+    {% if packet.type == "problem" %}
+      <p>This creates one open task for anyone in this workspace to claim.</p>
+    {% else %}
+      <p>This becomes your pending submission. Another person must review the evidence before accepting it.</p>
+    {% endif %}
+    <label>
+      <input type="checkbox" name="confirm" value="yes" required>
+      I checked the source and have permission to share these contents with everyone in this workspace.
+    </label>
+    <div class="actions">
+      <button name="action" value="import">{% if packet.type == "problem" %}Import open task{% else %}Import for review{% endif %}</button>
+      <a href="{% url 'exchange' %}">Cancel</a>
+    </div>
+  {% endif %}
+</form>
+<p class="exchange-foot">AI use, training and public sharing each need separate permission.</p>
+{% endblock %}

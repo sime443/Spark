@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ workspace_title|default:"Workspace" }}{% endblock %}
+{% block assets %}
+  <link rel="stylesheet" href="{% url 'asset' 'spark-tools.css' %}">
+  <link rel="stylesheet" href="{% url 'asset' 'workshop.css' %}">
+  <link rel="stylesheet" href="{% url 'asset' 'live-galaxy.css' %}">
+  <script type="module" src="{% url 'asset' 'spark-tools.js' %}"></script>
+  <script type="module" src="{% url 'asset' 'workshop.js' %}"></script>
+  <script type="module" src="{% url 'asset' 'progress-room.js' %}"></script>
+{% endblock %}
+{% block content %}
+{% if user.has_usable_password and user.last_name != "AI" %}
+<a class="spark-exchange-link" href="{% url 'exchange' %}" target="_blank" rel="noopener" title="Exchange a task or proposal in another tab">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>Exchange
+</a>
+{% endif %}
+{% if show_observer %}<a class="spark-observer-link" href="{% url 'observer' %}" target="_blank" rel="noopener" title="Open Graph observer in another tab"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12Q12 -3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>Observer</a>{% endif %}
+<div id="hive-progress" data-owner="{% if user.is_staff %}yes{% else %}no{% endif %}">
+  <h1>{{ workspace_title|default:"Workspace" }}</h1>
+  {% url 'planner' as planner_url %}
+  {% if planner_url %}<a id="project-planner" href="{{ planner_url }}">Plan project</a>{% endif %}
+  {% if progress.total %}<p>{{ progress.counts.done }} / {{ progress.total }} accepted</p>
+  {% elif progress.goal %}<p><a href="{% url 'brick' progress.goal %}#split">Add the first task</a></p>{% endif %}
+  <ul class="tasks">{% for task in rows %}{% if task.parent_id and not task.archived_at %}<li>
+    <a href="{% url 'brick' task.pk %}">{{ task.title }}</a>
+    <span>{{ task.get_state_display }}{% if task.assignee %} · {{ task.assignee.username }}{% endif %}</span>
+  </li>{% endif %}{% endfor %}</ul>
+  <noscript>Turn on JavaScript for the interactive Galaxy and live updates.</noscript>
+  {{ progress|json_script:"hive-progress-data" }}
+</div>
+{% endblock %}

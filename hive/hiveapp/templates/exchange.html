@@ -1,0 +1,59 @@
+{% extends "exchange_base.html" %}
+{% block panel %}
+<h1>Exchange</h1>
+<p class="exchange-intro">Work with another Spark workspace, one file at a time. You choose how to deliver it.</p>
+<div class="exchange-grid">
+  <section class="exchange-panel" id="import" aria-labelledby="receive-title">
+    <h2 id="receive-title">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      Open a packet
+    </h2>
+    <p>Preview a problem or a proposed solution before adding it to this workspace.</p>
+    <form method="post" enctype="multipart/form-data" class="stack">
+      {% csrf_token %}
+      <label>Spark file · JSON up to 64 KiB
+        <input type="file" name="packet" accept=".json,application/json" required>
+      </label>
+      <button name="action" value="preview">Preview file</button>
+    </form>
+  </section>
+  <section class="exchange-panel" aria-labelledby="export-title">
+    <h2 id="export-title">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+      Make a packet
+    </h2>
+    {% if tasks %}
+      <p>Choose one of your tasks to preview what will leave this workspace.</p>
+      <ul class="exchange-tasks">
+        {% for task in tasks %}
+          <li><a href="{% url 'task_exchange' task.pk %}">
+            <span><small>#{{ task.pk }} · {% if task.inbound %}Return a proposal{% else %}Share a problem{% endif %}</small><bdi>{{ task.title }}</bdi></span>
+            <span aria-hidden="true">→</span>
+          </a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Claim a local task to share its title and completion criteria.</p>
+      <p>Working on an imported problem? Submit a result with evidence first. Then come back here to return a proposal.</p>
+      <a href="{% url 'board' %}?view=board">Find a task →</a>
+    {% endif %}
+  </section>
+</div>
+{% if recent %}
+  <details class="exchange-recent">
+    <summary>Your recent receipts</summary>
+    <ol class="exchange-tasks">
+      {% for receipt in recent %}
+        <li><a href="{% url 'task_exchange' receipt.brick_id %}#receipts">
+          <span>
+            <small>{% if receipt.direction == "sent" %}Exported{% else %}Imported{% endif %} {{ receipt.type }} · {{ receipt.created|date:"j M Y, H:i" }} UTC</small>
+            #{{ receipt.brick_id }} · <bdi>{{ receipt.brick.title }}</bdi>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a></li>
+      {% endfor %}
+    </ol>
+  </details>
+{% endif %}
+<p class="exchange-foot">Open <strong>Exchange</strong> on any task to see its receipts. Spark never sends these files for you.</p>
+{% endblock %}

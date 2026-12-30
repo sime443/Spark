@@ -1,0 +1,52 @@
+{% if not check %}
+<details class="peer-controls" data-peer-controls>
+  <summary>Challenge this result</summary>
+  <div class="peer-preview" data-peer-preview>
+    <div class="peer-by">History preview · Task #{{ brick.pk }}</div>
+    <p class="peer-question">{{ peer_preview.question }}</p>
+    {% for ref in peer_preview.sources %}
+      <div class="peer-ref">
+        <a href="{% url 'board' %}?focus={{ ref.task }}" target="_blank" rel="noopener">#{{ ref.task }} · {{ ref.kind }} ↗</a>
+        <small>{% if ref.kind == 'Prior review' %}{{ ref.summary }}{% else %}{{ ref.reason }}{% endif %}</small>
+      </div>
+    {% endfor %}
+    {% if not peer_preview.sources or peer_preview.sources.0.prior_question %}
+      <small>{{ peer_preview.basis }}</small>
+    {% endif %}
+  </div>
+  <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="peer_start" %}
+    <label>Start a check
+      <select name="peer_mode">{% include "peer_options.html" %}</select>
+    </label>
+    <small data-peer-hint>Starting a check pauses acceptance until the author replies.</small>
+    <button class="secondary">Start check</button>
+  </form>
+  {% if can_review %}
+  <details class="peer-custom">
+    <summary>Ask your own question</summary>
+    {% include "peer_brief.html" %}
+    <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="peer_ask" %}
+      <label>Your question<textarea name="question" maxlength="600" rows="2" required placeholder="What would change your conclusion?">{{ values.question }}</textarea></label>
+      <label>Evidence behind it<textarea name="basis" maxlength="800" rows="2" required placeholder="Cite an earlier task, observation or test.">{{ values.basis }}</textarea></label>
+      <button>Ask the author</button>
+    </form>
+  </details>
+  {% endif %}
+</details>
+{% elif check.asked and not check.answered and pending.author_id == user.pk %}
+<div class="peer-controls" data-peer-controls>
+  <strong>Reply to the check</strong>
+  {% include "peer_brief.html" %}
+  <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="peer_answer" %}
+    <input type="hidden" name="result" value="{{ pending.pk }}">
+    <label>After checking, the claim…<select name="position" required>
+      <option value="">Choose an outcome</option>
+      {% for value, label in positions %}<option value="{{ value }}"{% if values.position == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+    <label>What did you find?<textarea name="answer" maxlength="1600" rows="3" required>{{ values.answer }}</textarea></label>
+    <label>Recheck steps or missing evidence<textarea name="evidence" maxlength="2000" rows="3" required>{{ values.evidence }}</textarea></label>
+    <small>A revision or an unresolved claim must go back for changes. Only another member can accept a result.</small>
+    <button>Send reply</button>
+  </form>
+</div>
+{% endif %}

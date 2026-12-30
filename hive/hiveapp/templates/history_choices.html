@@ -1,0 +1,50 @@
+{% if task.matches %}
+<div class="past-work">
+  <details {% if task.strong or plan.single or focus_card == number %}open{% endif %}>
+    <summary>{% if task.strong %}Possible duplicate{% else %}Check past work{% endif %} · {% if task.method == 'ABC' %}Titles + graph + Qwen{% else %}Titles + graph{% endif %}</summary>
+    {% if task.query != task.title %}<small>Refresh to check the edited title.</small>{% endif %}
+    {% regroup task.matches by result|yesno:"solutions,branches,branches" as sections %}
+    {% for section in sections %}
+      <div class="history-section" data-list="{{ section.grouper }}">
+        <h3>{% if section.grouper == 'solutions' %}Accepted solutions{% else %}Active tasks to branch from{% endif %}</h3>
+        <ol class="past-list">{% for hit in section.list %}
+          <li data-rank="{{ hit.rank }}" data-task="{{ hit.id }}"><div>
+            <a href="/?focus={{ hit.id }}" target="_blank" rel="noopener">{{ hit.rank }}. &nbsp;#{{ hit.id }} &nbsp;{{ hit.title }}</a>
+            <small>{{ hit.project|default:"Workspace" }} · {{ hit.reason }}</small>
+            <div class="history-signals" aria-label="Ranking evidence">
+              {% if hit.signals.topic %}<span>Topic · {{ hit.signals.topic }}</span>{% endif %}
+              {% if hit.signals.term %}<span>Terms · {{ hit.signals.term }}</span>{% endif %}
+              {% if hit.signals.A %}<span>Title #{{ hit.signals.A }}</span>{% endif %}
+              {% if hit.signals.B %}<span>Graph #{{ hit.signals.B }}</span>{% endif %}
+              {% if hit.signals.C %}<span>Qwen #{{ hit.signals.C }}</span>{% endif %}
+              {% if hit.signals.uses %}<span>{{ hit.signals.uses }} prior use{{ hit.signals.uses|pluralize }}</span>{% endif %}
+            </div>
+          </div>
+          <span class="plan-chip{% if not hit.result %} optional{% endif %}">{% if hit.result %}Result #{{ hit.result }}{% else %}{{ hit.state|capfirst }}{% endif %}</span>
+          </li>
+        {% endfor %}</ol>
+      </div>
+    {% endfor %}
+    <div class="plan-buttons">
+      <button formnovalidate class="secondary" name="action" value="refresh" formaction="?card={{ number }}#card-{{ number }}">Refresh matches</button>
+      {% if model_available %}<button formnovalidate class="secondary" name="action" value="rank" formaction="?card={{ number }}#card-{{ number }}">Combine with Qwen</button>{% endif %}
+    </div>
+    {% if focus_card == number and notice %}<small role="status">{{ notice }}</small>{% endif %}
+    <small>Badges show source ranks and prior uses when available. {% if task.method == 'ABC' %}Earlier uses and title matches can bring in solutions beyond Qwen’s first three. Refresh matches returns to titles and graph only.{% elif model_available %}Combine with Qwen checks title pairs on request.{% else %}Qwen is optional and is not configured.{% endif %}</small>
+  </details>
+  <label>How to proceed
+    <select name="choice_{{ index }}" data-history>
+      {% if task.strong %}<option value="" {% if not task.choice %}selected{% endif %}>Choose how to handle the match</option>{% endif %}
+      <option value="new" {% if task.choice == 'new' %}selected{% endif %}>Create new</option>
+      {% for hit in task.matches %}{% with ref=hit.id|stringformat:"s" %}
+        {% if hit.result %}
+          {% if not task.group %}<option value="reuse:{{ hit.id }}" {% if task.choice == "reuse:"|add:ref %}selected{% endif %}>Reuse #{{ hit.id }} · {{ hit.title }}</option>{% endif %}
+          <option value="extend:{{ hit.id }}" {% if task.choice == "extend:"|add:ref %}selected{% endif %}>Extend #{{ hit.id }} · {{ hit.title }}</option>
+        {% else %}
+          <option value="branch:{{ hit.id }}" {% if task.choice == "branch:"|add:ref %}selected{% endif %}>Branch from #{{ hit.id }} · {{ hit.title }}</option>
+        {% endif %}
+      {% endwith %}{% endfor %}
+    </select>
+  </label>
+</div>
+{% endif %}

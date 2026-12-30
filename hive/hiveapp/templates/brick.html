@@ -1,0 +1,119 @@
+{% extends "base.html" %}{% block title %}{{ brick.title }}{% endblock %}
+{% block assets %}
+  {% if show_workshop and user.has_usable_password and user.last_name != "AI" %}
+    <link rel="stylesheet" href="{% url 'asset' 'spark-tools.css' %}">
+    <link rel="stylesheet" href="{% url 'asset' 'workshop.css' %}">
+    <script type="module" src="{% url 'asset' 'spark-tools.js' %}"></script>
+    <script type="module" src="{% url 'asset' 'workshop.js' %}"></script>
+  {% endif %}
+{% endblock %}
+{% block content %}
+<p class="back"><a href="{% url 'board' %}">All tasks</a>{% if brick.parent %} / <a href="{% url 'brick' brick.parent_id %}">{{ brick.parent.title }}</a>{% endif %}</p>
+<h1>{{ brick.title }}</h1>
+<p class="meta">#{{ brick.pk }} · {{ brick.get_state_display }}{% if brick.assignee %} · {{ brick.assignee.username }}{% endif %} · <a href="{% url 'board' %}?focus={{ brick.pk }}#hive-progress">Open live workspace</a></p>
+<div class="criterion"><h2>Done when</h2><p>{{ brick.criteria }}</p></div>
+{% if brick.parent_id and user.has_usable_password and user.last_name != "AI" %}
+  {% if show_workshop %}
+    <button type="button" class="secondary" data-task-workshop="{{ brick.pk }}" data-task-title="{{ brick.title }}" aria-haspopup="dialog">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M5 8v1a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8m-7 4v4"/><circle cx="12" cy="19" r="2.5"/></svg>Workshop
+    </button>
+    <noscript>Turn on JavaScript to use Workshop.</noscript>
+  {% endif %}
+  <a data-task-exchange href="{% url 'task_exchange' brick.pk %}" target="_blank" rel="noopener" title="Open packets and receipts for this task in another tab">
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>Exchange
+  </a>
+  {% if incoming_problem %}<p class="exchange-origin" data-problem-credit>Imported problem · Unverified credit <bdi>{{ incoming_problem.credit }}</bdi>. Check the source before acting.</p>{% endif %}
+{% endif %}
+{% if can_split and brick.parent_id %}
+  {% url 'planner_split' brick.pk as split_url %}
+  {% if split_url %}<a href="{{ split_url }}">Draft split</a>{% endif %}
+{% endif %}
+{% if checklist_count %}<p><a href="{% url 'brick' brick.pk %}?draft=checklist#split">Draft a split from {{ checklist_count }} outcomes</a></p>{% endif %}
+{% if brick.source %}<section><h2>Previous finding</h2><p>{{ brick.source.summary }}</p><a href="{% url 'brick' brick.source.brick_id %}#finding-{{ brick.source.pk }}">Evidence from {{ brick.source.author.username }}</a></section>{% endif %}
+{% if brick.state == "open" and not brick.archived_at %}<form method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="claim" %}<button>Claim task</button></form>{% endif %}
+{% if children %}<section><h2>Smaller tasks</h2><ul class="tasks">{% for child in children %}<li><a href="{% url 'brick' child.pk %}">{{ child.title }}</a><span>{{ child.get_state_display }}{% if child.assignee %} · {{ child.assignee.username }}{% endif %}</span></li>{% endfor %}</ul></section>{% endif %}
+{% if can_submit %}<section><h2>Return your work</h2>
+  <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="submit" %}
+    <label>Result type<select name="kind">{% for key, name in kinds %}<option value="{{ key }}" {% if submission.kind == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+    <label>What did you deliver or learn?<textarea name="summary" maxlength="4000" rows="2" required>{{ submission.summary }}</textarea></label>
+    <label>Evidence or steps to check<textarea name="evidence" maxlength="4000" rows="2" required placeholder="Paste a GitHub pull request or commit link, or explain how to check your work.">{{ submission.evidence }}</textarea></label>
+    <small>Members can read this evidence. Keep private data out. Accepting a result never merges code.</small>
+    <label>Peer check<select name="peer_mode">
+      <option value="">Standard review</option>
+      {% include "peer_options.html" %}
+    </select></label>
+    <small>History checks run here. AI questions wait for a local operator.</small>
+    <details {% if submission.next_title or submission.next_criteria %}open{% endif %}><summary>Propose a follow-up task</summary><div class="stack">
+      <label>Next task<input name="next_title" maxlength="160" value="{{ submission.next_title }}"></label>
+      <label>Done when<textarea name="next_criteria" maxlength="2000" rows="2">{{ submission.next_criteria }}</textarea></label></div></details>
+    <button>Submit for review</button>
+  </form></section>{% endif %}
+{% if results %}<section><h2>Results and reviews</h2>{% for item in results %}
+  <article id="finding-{{ item.pk }}">
+    {% if item.exchange_receipt.direction == "received" %}
+      <div class="exchange-origin" role="note">Unverified sender · Credit <bdi>{{ item.exchange_receipt.credit }}</bdi>. Check the source through a trusted channel and verify the evidence independently.</div>
+    {% endif %}
+    <h3>{{ item.get_kind_display }} · {% if item.exchange_receipt.direction == "received" %}Imported by {% endif %}{{ item.author.username }}</h3><p>{{ item.summary }}</p>
+    {% if item.exchange_receipt.direction == "received" %}
+      <h4>Evidence</h4><p>{{ item.evidence }}</p>
+    {% else %}
+      <h4>Evidence</h4><p>{{ item.evidence|urlize }}</p>
+    {% endif %}
+    {% if item.peer_check %}{% include "peer_record.html" with peer=item.peer_check %}{% endif %}
+    {% if item.next_title %}<p><b>Next task</b> {% if item.follow_up %}<a href="{% url 'brick' item.follow_up.pk %}">{{ item.next_title }}</a>{% else %}{{ item.next_title }}{% endif %}</p><p>{{ item.next_criteria }}</p>{% endif %}
+    <p class="meta">{{ item.get_decision_display }}{% if item.reviewer %} · {{ item.reviewer.username }}{% endif %}</p>
+    {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+  </article>{% endfor %}</section>{% endif %}
+{% if pending and not brick.archived_at %}{% include "peer_actions.html" %}{% endif %}
+{% if can_review %}<section><h2>Check this result</h2>
+  <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="review" %}
+    {% if check and not check.can_accept %}<small>Acceptance is on hold. You can return the task for changes now.</small>{% endif %}
+    <label>{% if check %}What did you verify independently?{% else %}What did you check?{% endif %}<textarea name="note" maxlength="2000" rows="2" required>{{ values.note }}</textarea></label>
+    {% if pending.next_title %}{% if check %}
+      {% if check.can_accept %}<label class="peer-follow"><input type="checkbox" name="open_followup" value="yes"> Also open the proposed follow-up on acceptance</label>{% endif %}
+    {% else %}<small>Accepting also opens the proposed follow-up.</small>{% endif %}{% endif %}
+    <div class="actions">{% if not check or check.can_accept %}<button name="decision" value="accepted">Accept result</button>{% endif %}<button class="secondary" name="decision" value="changes">Request changes</button></div>
+  </form></section>{% endif %}
+{% if can_split %}<details id="split" {% if values.action == "split" or use_checklist %}open{% endif %}><summary>{% if brick.state == "group" %}Add smaller tasks{% else %}Split this task{% endif %}</summary>
+  <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="split" %}
+    <div data-pieces>{% for title, criteria in pieces %}{% include "piece.html" %}{% endfor %}</div>
+    <template id="blank-piece">{% include "piece.html" with title="" criteria="" %}</template>
+    <button type="button" class="quiet" data-add-piece hidden>Add another task</button>
+    <label>Assignment<select name="mode"><option value="open">Leave open for anyone to claim</option><option value="balance" {% if values.mode == "balance" %}selected{% endif %}>Balance across selected members</option></select></label>
+    {% include "people.html" %}
+    <button>Save smaller tasks</button>
+  </form></details>{% endif %}
+{% if brick.state == "open" and not brick.archived_at or brick.state == "group" %}<details {% if values.action == "distribute" %}open{% endif %}><summary>Distribute open work</summary>
+  <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="distribute" %}
+    <p>Give each open task under this goal to the selected person carrying the fewest unfinished tasks.</p>
+    {% include "people.html" %}<button>Assign open work</button>
+  </form></details>{% endif %}
+{% if images %}
+<div data-gallery>{% for image in images %}<a href="{% url 'task_image' brick.pk image.pk %}" data-photo="{{ image.pk }}" data-media="{{ image.media_type|default:'' }}" data-proof="{{ image.finding_id|default:'' }}" data-by="{{ image.author.username }}">Image {{ image.pk }}</a>{% endfor %}</div>
+{% endif %}
+{% if not brick.archived_at and brick.state != 'group' %}
+<form method="post" class="stack" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="discuss" %}
+<label>Question or reply<textarea name="message" rows="3" maxlength="300" required placeholder="What are we missing?"></textarea></label>
+<button>Post reply</button></form>
+<form method="post" class="stack" action="{% url 'act' brick.pk %}" enctype="multipart/form-data">{% include "action_fields.html" with action="attach" %}
+<button>Attach file</button></form>
+{% endif %}
+{% if can_handoff %}
+<form method="post" class="task-handoff" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="handoff" %}
+  <label>{% if brick.assignee_id %}Hand off to{% else %}Assign to{% endif %}
+    <select name="recipient" required><option value="">Choose a member</option>
+    {% for member in members %}{% if member.pk != brick.assignee_id %}<option value="{{ member.pk }}">{{ member.username }}</option>{% endif %}{% endfor %}
+    </select>
+  </label>
+  <button class="secondary">{% if brick.assignee_id %}Hand off{% else %}Assign{% endif %}</button>
+</form>
+{% endif %}
+{% if can_manage %}
+<form method="post" action="{% url 'act' brick.pk %}">
+  {% if brick.archived_at %}{% include "action_fields.html" with action="restore" %}<button>Restore task</button>
+  {% else %}{% include "action_fields.html" with action="archive" %}<button class="quiet">Remove task</button>{% endif %}
+</form>
+{% endif %}
+{% if can_release %}<form class="release" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="release" %}<button class="quiet">Release task</button></form>{% endif %}
+{% if events %}<details><summary>Task history</summary><ol class="history">{% for event in events %}<li><b>{{ event.actor.username }}</b> {{ event.text }} <small>{{ event.created|date:"M j, H:i" }} UTC</small></li>{% endfor %}</ol></details>{% endif %}
+{% endblock %}

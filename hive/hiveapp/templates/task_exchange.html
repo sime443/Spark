@@ -1,0 +1,71 @@
+{% extends "exchange_base.html" %}
+{% block title %}Task #{{ task.pk }} · Exchange{% endblock %}
+{% block panel %}
+<p class="eyebrow">Exchange · #{{ task.pk }} · {% if task.archived_at %}Removed{% else %}{{ task.get_state_display }}{% endif %}</p>
+<h1><bdi>{{ task.title }}</bdi></h1>
+<section class="exchange-panel">
+  {% if problem or proposal %}
+    <h2>{% if proposal %}Return a proposal{% else %}Share a problem{% endif %}</h2>
+    {% if proposal %}
+      <p>The packet includes your result type, summary, evidence and a reference to the original problem. The other workspace reviews it independently.</p>
+    {% else %}
+      <p>The packet includes this task’s title and completion criteria. Keep the task assigned to you and in progress so a reply can reach this version.</p>
+    {% endif %}
+    <form class="stack" method="post" autocomplete="off">
+      {% csrf_token %}
+      <input type="hidden" name="version" value="{{ task.version }}">
+      <label>Credit or alias
+        <input name="credit" maxlength="80" required spellcheck="false" aria-describedby="credit-help"
+               {% if prior %}value="{{ prior.credit }}" readonly{% endif %}>
+      </label>
+      <small id="credit-help">{% if prior %}This is a repeat download. The file and credit stay the same.{% else %}Use the name you want in the file and on the receipt. This credit stays with the packet.{% endif %}</small>
+      <div class="actions">
+        <button name="action" value="preview">Preview {% if proposal %}proposal{% else %}problem{% endif %}</button>
+        {% if prior and problem %}<a href="{% url 'exchange' %}#import">Open a reply</a>{% endif %}
+      </div>
+    </form>
+  {% else %}
+    {% if task.archived_at %}
+      <h2>Removed task</h2><p>Receipts remain available while this task is off the board.</p>
+    {% elif task.state == "group" %}
+      <h2>Choose a single task</h2><p>Open a smaller task to exchange work.</p>
+    {% elif task.state == "review" %}
+      <h2>Awaiting independent review</h2>
+      <p>Another member must check the evidence before accepting this result.</p>
+    {% elif task.state == "done" %}
+      <h2>Accepted result</h2><p>The decision and evidence are on the task.</p>
+    {% elif inbound %}
+      <h2>Work on this problem</h2>
+      <p>The person who claims the task and submits a result with evidence can return a proposal from here.</p>
+    {% else %}
+      <h2>Share a problem</h2>
+      <p>Only the member holding this task can make a packet while it’s in progress.</p>
+    {% endif %}
+    <a href="{% url 'board' %}?focus={{ task.pk }}">Open task #{{ task.pk }} →</a>
+  {% endif %}
+</section>
+<section id="receipts" aria-labelledby="receipt-title">
+  <h2 id="receipt-title">Receipts <small>· {{ receipts|length }}</small></h2>
+  {% if receipts %}
+    <ol class="receipt-list">
+      {% for receipt in receipts %}
+        <li><details>
+          <summary>
+            <span>{% if receipt.direction == "sent" %}Exported{% else %}Imported{% endif %} {{ receipt.type }} · <bdi>{{ receipt.credit }}</bdi></span>
+            <time datetime="{{ receipt.created }}">{{ receipt.at|date:"j M Y, H:i" }} UTC</time>
+          </summary>
+          <dl class="exchange-data">
+            <dt>Task version</dt><dd>{{ receipt.version }}{% if receipt.finding_id %} · Result #{{ receipt.finding_id }}{% endif %}</dd>
+            <dt>Packet ID</dt><dd><code>{{ receipt.id }}</code></dd>
+            {% if receipt.problem_id %}<dt>Problem ID</dt><dd><code>{{ receipt.problem_id }}</code></dd>{% endif %}
+            <dt>SHA-256</dt><dd><code>{{ receipt.digest }}</code></dd>
+          </dl>
+        </details></li>
+      {% endfor %}
+    </ol>
+    <p class="exchange-foot">An export records file creation. Delivery and the sender’s identity are unverified.</p>
+  {% else %}
+    <p class="exchange-foot">Imports and confirmed downloads will appear here.</p>
+  {% endif %}
+</section>
+{% endblock %}
