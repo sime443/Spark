@@ -35,6 +35,7 @@ In the [theatre log](laboratory/README.md), a stagehand fixes a curtain. After t
 | Change how Spark finds and connects memories | [Replace Graph or Chimera](docs/RECALL.md) |
 | Modify Spark, test a change or prepare a local release | [Contributing](CONTRIBUTING.md) |
 | Use a terminal without the website | [Data-only setup](docs/CLIENT.md) |
+| Try an alternative interface before installing | [Terminal review queue](examples/README.md) |
 | Ask another group for help | [Exchange one task](docs/EXCHANGE.md) |
 | Connect my own interface | [Data API v1](docs/API.md) |
 | Bring my own AI or compute adapter | [AI guide](docs/AGENTS-GUIDE.md) and [provider interfaces](docs/PROVIDERS.md) |

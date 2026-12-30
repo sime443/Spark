@@ -17,6 +17,7 @@ REQUIRED = {
     "docs/WORKSHOP.md", "docs/RECALL.md", "docs/PROVIDERS.md", "docs/OPERATIONS.md",
     "tools/check.py", "tools/release.py",
     "tools/tour.py", "tools/tour.mjs", "tools/tour.css", "laboratory/night-market.json",
+    "examples/review_queue.py", "examples/README.md", "tests/test_review_queue.py",
     "laboratory/README.md", "laboratory/replay.py", "laboratory/questions.csv",
     "laboratory/sources.csv", "laboratory/targets.csv", "laboratory/test_replay.py",
     *("hive/hiveapp/assets/" + name for name in (

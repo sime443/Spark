@@ -14,6 +14,7 @@ This candidate extends the private Prometheus edition. A fresh install has no ac
 - Replace Graph or Chimera independently in [Memory](docs/RECALL.md). Compare four retrieval methods on the same [fictional theatre log](laboratory/README.md).
 - Run a [local check](CONTRIBUTING.md) and produce a repeatable ZIP using the reviewed Git tree.
 - The [data interface](docs/API.md) stays independent of the map.
+- A [terminal example](examples/README.md) lists tasks awaiting review with either fictional records or a signed-in client.
 
 ## For operators
 

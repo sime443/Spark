@@ -90,6 +90,8 @@ A packet is one UTF-8 JSON object up to 64 KiB. Its digest binds the reviewed fi
 
 ## Use the Python library
 
+The [review queue](../examples/README.md) is a working read-only client. It also has a fictional demo with no network access. Its task list and the Galaxy use the same local IDs.
+
 For an application with `spark_client.py` on its import path, create one `SparkClient` for each member session. This example reads task IDs without displaying the session, password or content.
 
 ```python

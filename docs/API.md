@@ -6,7 +6,7 @@ One private installation serves one membership group. The browser, terminal and 
 
 Paths below are relative to `/api/v1/`, with trailing slashes. Use HTTPS on a dedicated trusted origin. For private local tests use `http://127.0.0.1:4190`. Keep a separate in-memory cookie jar per installation and per member. Cookies ignore port numbers. Do not follow redirects or use a shared proxy, cookie jar or request log. The host can read data in its installation.
 
-1. `GET session/` returns `{api:"spark.v1", csrf, member, setup}` and sets an HTTP-only cookie. An anonymous member is `null`. Check the version and the origin.
+1. `GET session/` returns `{api:"spark.v1", csrf, member, setup}` and sets an HTTP-only cookie. `member` is the signed-in username string or `null` for an anonymous visitor. `setup` is a boolean. Check the version and the origin.
 2. On **every POST** include the cookies, `X-CSRFToken` set to the last session response's `csrf` and `Origin` set to the exact origin. Send session, workshop and AI actions as `application/x-www-form-urlencoded`. All other writes take one UTF-8 `application/json` object. Supply each field once. Never put secrets, private queries or payloads into URLs.
 3. `POST session/` with `action=login`, `username` and `password` starts a session. On a new installation only, from the host on loopback, use `action=setup` with `workspace`, `username`, `password1` and `password2`. For a one-use invitation use `action=join` with `username`, `password1`, `password2` and `code`. `action=logout` ends the session. Refresh both cookies and CSRF from the response after each success.
 4. Sign in as an active human member. `GET /api/v1/` lists routes, API and packet versions, and the task page size. A member can see the shared workspace. Only a separate installation gives another group independent access controls and storage.
@@ -31,7 +31,11 @@ Success is HTTP 200 with JSON. Positive IDs and versions in JSON are integers up
 | `send` | `ticket, message` | `task, replyTo` | Returns `{message}`. Use a fresh UUID per post. Only an identical retry by the same actor is idempotent. A reply inherits the original task. Maximum 300 characters. |
 | `read` | `through` | — | Advances this member's read position. |
 
-`GET tasks/` returns `{workspace:{id,title,version},tasks,more}`. For more than 50 active tasks fetch `tasks/?after=ID` using the last task ID. Each row has `id,parent,title,criteria,state,version,assignee`. Identifiers are local to this installation. A change during paging may require refreshing.
+`GET tasks/` returns `{workspace:{id,title,version},tasks,more}`. Each page contains up to 50 non-archived rows in increasing ID order, including groups. The workspace root itself is separate. If `more` is true, fetch `tasks/?after=ID` using the last row's ID. This is an exclusive cursor. Pages can reflect different moments. The workspace version tracks changes to the root and can stay the same when one of its tasks changes.
+
+Each task row has `id,parent,title,criteria,state,version,assignee`. Workspace and task IDs and versions are positive integers local to this installation. `parent` is the parent ID. `title`, `criteria` and `state` are strings. `assignee` is a username string or `null`. For a list of pending work, filter on `state == "review"`.
+
+For review eligibility, inspect the current pending finding on `GET tasks/ID/`. `author` is the local username accountable for that finding. `reviewer` is a username or `null` until reviewed. A member cannot review their own submission. Additional checks may delay acceptance. The server validates the action against the current state.
 
 `POST tasks/` takes `{version,title,criteria}` using the latest **workspace** version. Optionally add `message_id` to record the original local message. Titles have up to 160 characters and criteria up to 2,000. The response and both methods on `tasks/ID/` return `{task}`. Single-task results include `message_id`, the 50 most recent activity items, `findings` and `receipts`. Findings list the accountable local author, review state, summary, evidence, decision note and reviewer. A received proposal's `finding_id` links to an outside credit, which remains unverified.
 
