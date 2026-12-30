@@ -2,6 +2,12 @@
 
 Open **Live Galaxy** from the workspace title, or add `/?galaxy=live` to your installation's origin. Use the same signed-in account. The view on the [front page](../README.md) shows a fictional workspace with forty tasks across twelve groups.
 
+## Offline tour
+
+Run `python -I -B -S tools/tour.py ../Night-Market.html` from the repository root. Choose a new filename outside the repository. Open the file locally in a current browser with JavaScript enabled. It starts at the river entrance. Click the **Guide** for controls. Press **Next** to see a proposal, then its independent review, then a new question. Opening a task here shows a read-only history. Your stars and reading position disappear when you close or reload the file.
+
+The [builder](../tools/tour.py) uses the same rendering, navigation and activity code as the app. It replaces the update connection with four recorded steps and keeps preferences in the tab. The [fixture](../laboratory/night-market.json) is a compact extract from a scripted run with fictional accounts. The [adapter](../tools/tour.mjs) supplies illustrative timestamps. It contains the entire replay, including future steps, so the file is unsuitable for blind experiments. There is no input for a workspace or database. The live app never imports these records.
+
 ## See a question travel
 
 1. In Colab, ask a question and turn it into a task. Team members can see it. A saved personal note stays private until you choose to share it.

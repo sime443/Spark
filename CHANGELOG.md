@@ -4,6 +4,7 @@ This candidate extends the private Prometheus edition. A fresh install has no ac
 
 ## For members
 
+- [Try the night market](docs/GALAXY.md#offline-tour) with no server. Step through a fictional team's proposal, independent review and next question.
 - Follow ideas and review changes in one [Live Galaxy](docs/GALAXY.md). Group rings separate the state of work from the people participating.
 - Use [Workshop](docs/WORKSHOP.md) to compare two approaches, challenge them and draft a handoff. The worked example needs no AI. A real submission requires a second human's review.
 - Keep a private draft, or choose exactly which brief goes to a helper. Provider use remains optional and supervised.

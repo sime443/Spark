@@ -4,6 +4,8 @@ Start with a clean copy approved for your use. Before sharing this alpha or acce
 
 ## First experiment
 
+To try the map without setup, follow the [offline tour](docs/GALAXY.md#offline-tour). After changing the map, rebuild with a different filename. Check the first screen, follow an idea, inspect a proposal before and after the review, open another group and restart. Try a narrow viewport and a keyboard. The builder checks the module layout. Keep its browser adapter in sync with the shipped code.
+
 At the repository root, use Python 3.11 or newer. On systems where the command is `python3`, substitute it below.
 
 ```sh

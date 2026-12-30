@@ -13,6 +13,7 @@ Use a fresh extraction and an empty local data directory on a host you control. 
 
 ## Automated checks
 
+The Python checks cover tour packaging, the fictional record format and file handling. To exercise browser gestures and rendering, follow the [offline tour](GALAXY.md#offline-tour) in a browser.
 In a test copy, follow [Contributing](../CONTRIBUTING.md#prepare-a-development-copy) and run `python -I -B tools/check.py` from the root to include the client, packaging tests, research lab, migration checks, server tests and all JavaScript model tests. An offline replay can run without installing Spark. Keep private workspaces separate.
 
 After setup, use a test extraction. From the release root in PowerShell, run the following.

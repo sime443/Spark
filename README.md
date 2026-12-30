@@ -6,12 +6,21 @@ Spark is a private workshop for people and the AI helpers they choose. Bring a q
 
 *A fictional night market with 40 tasks. Each ring shows a group’s progress. Pick a ring to see the people, evidence and decisions behind it. A new workspace starts empty.*
 
-## Try the research first
+## Open the Galaxy without installing Spark
 
 From the folder containing this file, run the following command with Python 3.11 or newer. Use `python3` on systems that need it.
 
 ```sh
+python -I -B -S tools/tour.py ../Night-Market.html
+```
+
+Open `Night-Market.html` in the parent folder. Drag the map, star **Visitor route** and choose **Find ideas → Start here**. Choose **Next** twice, then **While you were away**. Who checked the sign and what did they try? The tour replays four moments from a fictional crew's workshop. It works offline. Reload to reset your view. [How the replay works](docs/GALAXY.md#offline-tour).
+
+## Try the research
+
+```sh
 python -I -B -S laboratory/replay.py
+python -I -B -S laboratory/replay.py --at 9 --variant
 ```
 
 In the [theatre log](laboratory/README.md), a stagehand fixes a curtain. After the first fold their fix fails. Can a search bring back the correction without also recommending the old fix? You get every question, source and scoring rule. Try `--variant` to see the trade-off. This exercise runs offline without setup, an account or a model.

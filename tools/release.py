@@ -21,6 +21,7 @@ FILES = {
     "CHANGELOG.md", "NOTICE.md", "LICENSE", "LICENSE.md", "spark.py", "spark.sh",
     "spark.cmd", "spark_client.py", "verify_release.py", INVENTORY, "hive/manage.py",
     "hive/serve.py", "hive/requirements.txt",
+    "tools/tour.css",
 }
 # Expand deliberately when the source layout changes. Never walk the installation.
 PATTERNS = (

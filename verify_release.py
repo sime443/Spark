@@ -16,6 +16,7 @@ REQUIRED = {
     "hive/hiveapp/templates/board.html", "nectar/dist/views/workspace.js",
     "docs/WORKSHOP.md", "docs/RECALL.md", "docs/PROVIDERS.md", "docs/OPERATIONS.md",
     "tools/check.py", "tools/release.py",
+    "tools/tour.py", "tools/tour.mjs", "tools/tour.css", "laboratory/night-market.json",
     "laboratory/README.md", "laboratory/replay.py", "laboratory/questions.csv",
     "laboratory/sources.csv", "laboratory/targets.csv", "laboratory/test_replay.py",
     *("hive/hiveapp/assets/" + name for name in (

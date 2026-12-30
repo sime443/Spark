@@ -1,0 +1,31 @@
+body {margin:0; color:#e4edf9; background:#060b14; color-scheme:dark; font:16px/1.5 system-ui,sans-serif}
+#live-galaxy .lg-links button {justify-content:center; min-height:36px; font-size:14px; padding:0 12px}
+#live-galaxy .tour-next {font-weight:680; background:#ffc362; color:#111521; min-width:90px}
+#live-galaxy .tour-next:hover {background:#ffda87}
+#live-galaxy .tour-help:hover {background:#22344c}
+#live-galaxy .lg-state {white-space:nowrap; font-family:var(--mono)}
+#live-galaxy .lg-links {gap:12px}
+#scene {box-sizing:border-box; width:min(92vw,510px); padding:0; max-height:86dvh; border:1px solid #35435d; color:#edf2ff; background:#0b1222; border-radius:21px}
+#scene::backdrop {background:#02040cb8; backdrop-filter:blur(5px)}
+#scene>div {padding:clamp(18px,4vw,32px)}
+#scene h2 {margin:10px 24px 20px 0; line-height:1.16; font-size:26px; letter-spacing:-.03em}
+#scene article {border-top:1px solid #23324a; padding:13px 0}
+#scene small {color:#ffd191; font:12px ui-monospace,monospace; text-transform:uppercase; letter-spacing:.075em}
+#scene p {color:#c4cfe4; font-size:15px; margin:4px 0 0}
+#scene button {display:block; text-align:left; font:inherit; font-size:14px; cursor:pointer; padding:11px 14px; border:1px solid #394b67; border-radius:10px; background:#142138}
+#scene .child {display:flex; align-items:center; gap:16px; justify-content:space-between; margin:9px 0; width:100%}
+#scene .child small {text-align:right}
+#scene .continue {margin-top:13px; color:#9af7df}
+#scene button:hover {background:#243858}
+#scene :focus-visible {outline:2px solid #78edce}
+#scene #close {float:right; margin:-6px; border-radius:100px; font-size:23px; padding:0; width:38px; height:38px; text-align:center}
+@media (max-width:680px) {
+  #live-galaxy .lg-brand span {display:none}
+  #live-galaxy .lg-links {gap:4px}
+  #live-galaxy .lg-links button {font-size:13px; padding:0 8px; min-height:33px}
+  #live-galaxy .tour-next {min-width:68px}
+}
+@media (max-width:438px) {
+  #live-galaxy h1 {display:none}
+  #live-galaxy .lg-state {font-size:11px}
+}
