@@ -1,8 +1,8 @@
-# What needs a second look?
+# Read-only review queue
 
 This terminal view scans the [v1 task list](../docs/API.md#from-a-message-to-reviewed-work) for tasks in `review`. It sorts by local task ID. Use `show 16` in the [Spark terminal](../docs/CLIENT.md) to inspect task 16 before deciding whether you can review it. The list includes your own submissions. Check the author on the current pending finding. You can only review someone else's work.
 
-## Try the fictional market
+## Offline mode
 
 From the repository root with Python 3.11 or newer, run the following commands. Use `python3` if needed. No server, packages or account are required.
 
@@ -11,14 +11,7 @@ python -I -B -S examples/review_queue.py --titles
 python -I -B -S -m unittest discover -s tests -p test_review_queue.py -v
 ```
 
-```text
-Night Market (fictional, offline)
-Awaiting review: 2 of 3 listed tasks
-  #16 "Match a detour to the map"
-  #24 "Make a low power preset"
-```
-
-Remove `--titles` for IDs and counts only. This example samples three tasks at the start of the [night market tour](../docs/GALAXY.md#offline-tour). To change the demo, edit the rows in `NightMarket.get`. The client reads the same fields from the demo and the real task pages.
+Without `--titles`, output is limited to IDs and counts. Offline mode uses three records from the [Galaxy fixture](../docs/GALAXY.md#offline-tour). Two have `state == "review"`. Both modes use the same task fields.
 
 ## Check an existing installation
 

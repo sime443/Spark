@@ -1,21 +1,17 @@
 # Spark v0.1 alpha
 
-This candidate extends the private Prometheus edition. A fresh install has no accounts, tasks, AI keys or imported history.
+## Workspace
 
-## For members
+- Added [task controls and in-app Help](docs/USAGE.md).
+- [Live Galaxy](docs/GALAXY.md) groups related tasks, shows review history and tracks followed work in the browser.
+- [Workshop](docs/WORKSHOP.md) stores two proposals, a challenge and a handoff for a task. A separate member reviews the submitted result.
+- AI requests require a sponsor. Sending a request and sharing the response are separate actions.
 
-- Open **Help** in the workshop or [follow two friends making a poster](docs/FRIDAY.md). See how to ask for a hand, pick a job, share a draft and ask for changes.
-- [Try the night market](docs/GALAXY.md#offline-tour) with no server. Step through a fictional team's proposal, independent review and next question.
-- Follow ideas and review changes in one [Live Galaxy](docs/GALAXY.md). Group rings separate the state of work from the people participating.
-- Use [Workshop](docs/WORKSHOP.md) to compare two approaches, challenge them and draft a handoff. The worked example needs no AI. A real submission requires a second human's review.
-- Keep a private draft, or choose exactly which brief goes to a helper. Provider use remains optional and supervised.
+## Development
 
-## For people changing Spark
-
-- Replace Graph or Chimera independently in [Memory](docs/RECALL.md). Compare four retrieval methods on the same [fictional theatre log](laboratory/README.md).
-- Run a [local check](CONTRIBUTING.md) and produce a repeatable ZIP using the reviewed Git tree.
-- The [data interface](docs/API.md) stays independent of the map.
-- A [terminal example](examples/README.md) lists tasks awaiting review with either fictional records or a signed-in client.
+- [Graph and Chimera](docs/RECALL.md) support independent rankers. The [retrieval benchmark](laboratory/README.md) runs offline.
+- The [v1 API](docs/API.md) supports browser-independent clients. The [review queue](examples/README.md) uses the read-only task listing.
+- [Release tools](CONTRIBUTING.md) build a reproducible ZIP from the reviewed Git tree.
 
 ## For operators
 

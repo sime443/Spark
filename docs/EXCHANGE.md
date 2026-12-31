@@ -1,6 +1,6 @@
-# Exchange one problem between two Sparks
+# Task exchange
 
-Two teams can help each other without joining the same workspace. Each operates its own copy, controls its own accounts and keeps its own history. You need a trusted way to deliver two small text files. Nothing in this process needs a marketplace, a shared database or a public server.
+Exchange transfers one task and its proposed result between independent installations via two JSON files. Delivery is manual. Each installation keeps its own accounts, data and review decisions.
 
 **Check the text yourself.** Everyone with the file can read it. Its recipient can keep it, and every member of the receiving workspace can see the imported work. Obtain permission for the work, evidence and chosen credit. Check for private details, passwords, identifying references and links. If a local task is sensitive, create a separate, shareable task with only the information the other group needs. AI use, training, publication or further distribution each require their own permission.
 
@@ -12,11 +12,11 @@ Two teams can help each other without joining the same workspace. Each operates 
 4. **Original sender.** Open the reply through **Exchange**. Check the proposed target task, credit and evidence. Import for review. The sender takes local responsibility for the submission. Outside authorship remains a separate claim. Another local member can accept or request changes. No remote approval crosses the boundary.
 5. **Either team.** Open the task's **Exchange** tab to see its receipts. The export receipt records that a file was prepared. It cannot prove delivery. The receiving team’s own work keeps its local review state. Later changes on either side stay local.
 
-### Try the whole route on one Windows computer
+### Two local installations on Windows
 
-Use synthetic accounts on a machine you control. Extract the verified ZIP twice, into two separate empty folders called West and East. Use separate PowerShell windows opened in the respective `Spark` folders. Start with clean environments as described in [Start here](../README.md#start-here). Choose two free ports. The examples below use 4291 and 4292. Keep any existing installation on its own address. Browser cookies can cross ports, so use a new browser profile for this exercise.
+Use synthetic accounts on a machine you control. Extract the verified ZIP twice, into two separate empty folders for sender and recipient. Use separate PowerShell windows opened in the respective `Spark` folders. Start with clean environments as described in [Start here](../README.md#start-here). Choose two free ports. The examples below use 4291 and 4292. Keep any existing installation on its own address. Browser cookies can cross ports, so use a new browser profile for this exercise.
 
-**West** runs the website. Start it first.
+**Sender** runs the website. Start it first.
 
 ```powershell
 python -I -B verify_release.py --fresh
@@ -26,15 +26,11 @@ $env:HIVE_PORT = "4291"
 .\spark.cmd start
 ```
 
-After each check succeeds, open [West setup](http://127.0.0.1:4291/setup/). Create the owner, then invite a second reviewer using a separate browser profile. Create and claim a task with the following question and acceptance criterion.
+After each check succeeds, open [sender setup](http://127.0.0.1:4291/setup/). Create the owner, then invite a second reviewer using a separate browser profile. Create and claim a task with a title and completion criteria approved for exchange.
 
-> **Which machine can host both workers?**
->
-> Need 2 GPUs with 16 GiB each for 30 minutes. North has 4 GPUs with 8 GiB each for 45 minutes. South has 2 GPUs with 24 GiB each for 45 minutes. Which fits and why?
+Use **Exchange** to preview and download the question. Save the file in a private folder and leave the sender running.
 
-Use **Exchange** to preview and download the question. Keep the file in a private folder. Leave West running.
-
-**East** runs only the data API. Open its separate PowerShell window.
+**Recipient** runs only the data API. Open its separate PowerShell window.
 
 ```powershell
 python -I -B verify_release.py --fresh
@@ -45,16 +41,16 @@ $env:SPARK_INTERFACE = "data"
 .\spark.cmd start
 ```
 
-After these checks succeed, open a third terminal in East's `Spark` folder. Create its owner immediately.
+After these checks succeed, open a third terminal in the recipient’s `Spark` folder. Create its owner immediately.
 
 ```powershell
 python -I -B spark_client.py --origin http://127.0.0.1:4292 --setup
 ```
 
 1. At `spark>`, run `import`. Enter the downloaded file path and confirm the two previews. Read the resulting task ID. Use it in place of `ID` below.
-2. Run `claim ID`, then `submit ID`. Choose `delivery`. Try *Use South* and include the per-card figures in your evidence. The [provider example](PROVIDERS.md#compare-declared-gpu-capacity-offline) explains the calculation. No hardware reservation is involved.
-3. Use `export ID` to save a proposal under a new filename. Type `quit`, then press Ctrl+C in East's server terminal. West can still process the file.
-4. As West's owner, open **Exchange → Open a packet**. Check the target and import the answer. It should be **In review**. Have the other reviewer check why North falls short despite having four cards. Accept the result if it checks out and inspect **Solutions** for both credits.
+2. Run `claim ID`, then `submit ID`. Choose `delivery` and include the result and supporting evidence.
+3. Use `export ID` to save a proposal under a new filename. Type `quit`, then press Ctrl+C in the recipient’s server terminal. The sender can still process the file.
+4. As the sender, open **Exchange → Open a packet**. Check the target and import the answer. It should be **In review**. Have a different member review the submission against the original criteria. On acceptance, inspect **Solutions** for both credits.
 5. To return later use the same port and interface settings in each server window, then just `.\spark.cmd start`. Omit `--setup` from the client command to sign in again. Manage the two installations and their backups separately.
 
 ### If the handoff stalls
@@ -80,11 +76,11 @@ The canonical digest is SHA-256 in lowercase hex over the UTF-8 serialization of
 
 ### Example from an independent writer
 
-This is a fictional example for implementers. A live Spark only accepts a reply to a problem it actually exported.
+The following JSON is a serialization fixture. Its literal credit fields are part of the payload. A live installation accepts replies only for tasks it exported.
 
 ```json
 {
-  "credit": "Harbour",
+  "credit": "sender",
   "criteria": "Need two GPUs with 16 GiB on each.",
   "format": "spark.exchange.v1",
   "id": "7bd63d1a-b8ad-4388-aa0e-eeeb20dac995",
@@ -97,12 +93,12 @@ The canonical digest above is the `problem_digest` in the reply below.
 
 ```json
 {
-  "credit": "Relay lab",
+  "credit": "recipient",
   "evidence": "Two cards each provide 24 GiB. Both exceed the 16 GiB minimum.",
   "format": "spark.exchange.v1",
   "id": "17551db6-39c8-47f3-9377-95450799457d",
   "kind": "delivery",
-  "problem_digest": "70be5de1c1de1b004d87c818ba3d6188a3b8df75fe717a50cad9a979161a60ec",
+  "problem_digest": "97865012c840385819951ed5035ea12ce27ef0c758e3cef86d70b079e5c3fba2",
   "problem_id": "7bd63d1a-b8ad-4388-aa0e-eeeb20dac995",
   "summary": "Use the two-card workstation.",
   "type": "proposal"

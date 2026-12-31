@@ -1,16 +1,18 @@
-# Follow work in the Live Galaxy
+# Live Galaxy
 
-Open **Live Galaxy** next to the workshop name. If you have a task in mind, choose **Find work** and type a few words. Try following [one poster from start to finish](FRIDAY.md) or look around [a busy night market](galaxy.png) with forty tasks across twelve groups. Both examples use fictional teams.
-
-To bookmark the map, add `/?galaxy=live` to your installation's address. Use the same signed-in account.
+Open **Live Galaxy** beside the workshop name. The direct route is `/?galaxy=live` on your Spark host. It requires a signed-in session. Board and Galaxy read the same tasks.
 
 ## Offline tour
 
-Run `python -I -B -S tools/tour.py ../Night-Market.html` from the repository root. Choose a new filename outside the repository. Open the file locally in a current browser with JavaScript enabled. It starts at the river entrance. Click the **Guide** for controls. Press **Next** to see a proposal, then its independent review, then a new question. Opening a task here shows a read-only history. Your stars and reading position disappear when you close or reload the file.
+```sh
+python -I -B -S tools/tour.py ../Galaxy.html
+```
 
-The [builder](../tools/tour.py) uses the same rendering, navigation and activity code as the app. It replaces the update connection with four recorded steps and keeps preferences in the tab. The [fixture](../laboratory/night-market.json) is a compact extract from a scripted run with fictional accounts. The [adapter](../tools/tour.mjs) supplies illustrative timestamps. It contains the entire replay, including future steps, so the file is unsuitable for blind experiments. There is no input for a workspace or database. The live app never imports these records.
+Run from the repository root with a new output path outside it. Open the HTML file locally with JavaScript enabled. **Next** advances a recorded event. Open a task to inspect its history. Follows and reading positions reset on reload.
 
-## See a question travel
+The [builder](../tools/tour.py) uses the application renderer and replaces polling with a four-step [fixture](../laboratory/night-market.json). The [adapter](../tools/tour.mjs) supplies display timestamps. The file embeds all four steps, including future events. Keep it out of blind evaluations. It reads no workspace data.
+
+## Follow a task
 
 1. In Colab, ask a question and turn it into a task. Team members can see it. A saved personal note stays private until you choose to share it.
 2. Open **Live Galaxy**. Use **Find work** and type a few words, a contributor or a task number such as `#14`. A group includes the original task, its smaller tasks and its branches. A link to an earlier result can join two groups without combining their histories.

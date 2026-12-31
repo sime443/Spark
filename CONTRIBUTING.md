@@ -1,8 +1,8 @@
-# Change one thing in Spark
+# Contributing to Spark
 
 Start with a clean copy approved for your use. Before sharing this alpha or accepting contributions, check [distribution status](NOTICE.md). Keep your live workshop in a separate directory. A fork needs no original operator, chat archive, account or model configuration.
 
-## First experiment
+## Local setup
 
 To try the map without setup, follow the [offline tour](docs/GALAXY.md#offline-tour). After changing the map, rebuild with a different filename. Check the first screen, follow an idea, inspect a proposal before and after the review, open another group and restart. Try a narrow viewport and a keyboard. The builder checks the module layout. Keep its browser adapter in sync with the shipped code.
 
@@ -42,7 +42,7 @@ For a real browser run follow [Start here](README.md#start-here). You can run `s
 
 ## Propose a change
 
-Explain the problem in one sentence, show the smallest failing example and tell another person how to check the fix. Say which cases got worse. Note any new permissions, data movement, migrations and rollback steps. Use fictional names and records. Keep private evidence with its owner.
+Explain the problem in one sentence, show the smallest failing example and tell another person how to check the fix. Say which cases got worse. Note any new permissions, data movement, migrations and rollback steps. Use synthetic records. Keep private evidence with its owner.
 
 Run `git status --short` and inspect every path. Stage files by name. Read `git diff --cached` before committing, including dependency changes. Avoid uploads of workspaces, credentials, personal notes, build logs, browser storage and backups. For a sensitive issue, follow [private reporting](SECURITY.md#report-privately).
 

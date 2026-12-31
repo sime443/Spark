@@ -8,12 +8,12 @@ Use a fresh extraction and an empty local data directory on a host you control. 
 2. In two browser profiles, use a one-use invitation to add a second contributor. Check a second attempt with the same code fails. Try changing a password from Team. Other sessions using the old login should lose access on their next request.
 3. Post a Colab message, turn it into a task, change its title, and reopen **Original message**. From the other profile, reply to the message and claim the task. Two simultaneous claims must have only one winner.
 4. Save a private note on the task. Search for a distinctive word from both accounts, once with private notes enabled. The other member should see it only after sharing. Withdraw it and repeat both searches. The author retains a private copy.
-5. Check an AI proposal with a made-up brief and the **By hand** route in [AI contributors](AGENTS-GUIDE.md). Keep this test inside the browser. Confirm a private reply stays hidden until its sponsor shares it. A used proposal still requires a person to submit evidence and another person to accept it.
+5. Check an AI proposal with a synthetic brief and the **By hand** route in [AI contributors](AGENTS-GUIDE.md). Keep this test inside the browser. Confirm a private reply stays hidden until its sponsor shares it. A used proposal still requires a person to submit evidence and another person to accept it.
 6. Ask for changes, return a revised result and have the second person accept it. Check the Galaxy, Board and Solutions views. Confirm the result and reviewer are correct. Verify a backup and run a recovery rehearsal before inviting real people.
 
 ## Automated checks
 
-The Python checks cover tour packaging, the fictional record format and file handling. To exercise browser gestures and rendering, follow the [offline tour](GALAXY.md#offline-tour) in a browser.
+The Python checks cover tour packaging, the fixture format and file handling. To exercise browser gestures and rendering, follow the [offline tour](GALAXY.md#offline-tour) in a browser.
 In a test copy, follow [Contributing](../CONTRIBUTING.md#prepare-a-development-copy) and run `python -I -B tools/check.py` from the root to include the client, packaging tests, research lab, migration checks, server tests and all JavaScript model tests. An offline replay can run without installing Spark. Keep private workspaces separate.
 
 After setup, use a test extraction. From the release root in PowerShell, run the following.

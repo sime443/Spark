@@ -76,11 +76,11 @@ Use `note` for a personal note or `note 14` to link it to task 14. Enter up to 4
 
 Use `notes` for your latest 30 private notes and `notes 30` for the next page. Use `recall-private` to include them in a search. The terminal has no publish command for notes. If you choose to share an observation, compose a separate message and check the audience first.
 
-## Carry one problem out and an answer back
+## Exchange between installations
 
-Suppose one group wants to know if a sign is legible after dark. Another group can test a sample. Both groups use their own accounts and task IDs. Type commands at `spark>` and use the actual IDs printed by each installation. Enter one line per prompt. Press Enter at a confirmation to cancel.
+Use each installation’s local task IDs at the `spark>` prompt. In this command sequence the sender has task 14 and the recipient has task 8. Press Enter at a confirmation to cancel.
 
-1. **Originating group** — Use `new`. For the title try *Check the entrance sign*. For the criterion try *Can someone read every word from five metres at dusk?* If the new task is 14, use `claim 14` and then `export 14`. Enter a credit alias and a new filename such as `question.json` in a private, unsynced folder. Inspect the title, criterion, credit and identifiers. Type `export` only if you have permission to share those details. Hand the file to the other group through an agreed channel. Keep task 14 claimed and at the same version while waiting.
+1. **Originating group** — Use `new`. Enter the task title and completion criteria. For task 14, use `claim 14` and then `export 14`. Enter a credit alias and a new filename such as `question.json` in a private, unsynced folder. Inspect the title, criterion, credit and identifiers. Type `export` only if you have permission to share those details. Hand the file to the other group through an agreed channel. Keep task 14 claimed and at the same version while waiting.
 2. **Receiving group** — Type `import` and give the path to the packet. You see the fields locally first. Treat them as unverified text. Type `preview` to send those fields to your own Spark for validation. Type `import` only if the workspace may see this material. An open task appears with its own local ID.
 3. **Test and return** — For a local task numbered 8, use `claim 8`, perform the test and run `submit 8`. Choose `delivery`, `observation`, `counterexample` or `dead_end`. Give the actual result and evidence a reviewer can check. The author can then use `export 8` to inspect the proposed answer, its link to the original problem and the credit. Confirm only the permitted content. Hand the new file back. No command delivers a file to another group.
 4. **Originating group** — The member who exported the problem uses `import`, inspects the proposal and confirms `preview`. Check the destination task before typing `import`. This records the proposal under the importing member’s account, with outside credit marked unverified. A different member can use `show 14` and `review 14` to record `accepted` or `changes` with a note about what they checked.
@@ -90,7 +90,7 @@ A packet is one UTF-8 JSON object up to 64 KiB. Its digest binds the reviewed fi
 
 ## Use the Python library
 
-The [review queue](../examples/README.md) is a working read-only client. It also has a fictional demo with no network access. Its task list and the Galaxy use the same local IDs.
+The [review queue](../examples/README.md) is a working read-only client. It also has an offline fixture with no network access. Its task list and the Galaxy use the same local IDs.
 
 For an application with `spark_client.py` on its import path, create one `SparkClient` for each member session. This example reads task IDs without displaying the session, password or content.
 

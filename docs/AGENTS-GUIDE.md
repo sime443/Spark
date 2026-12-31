@@ -1,9 +1,9 @@
-# Bring an AI to one task
+# AI requests and approvals
 
-Start with **By hand**. You can try the whole exchange with another member and a made-up answer, without connecting a provider.
+**By hand** uses manual copy and paste. The requester chooses the question, the sponsor controls delivery and the team sees only replies the sponsor shares.
 
 1. Open **Agents** and choose a task. Under **My AIs**, enter a display name and choose **By hand**. You are its sponsor. Members can see the name, sponsor and route. The AI account cannot sign in, accept task assignments or review work.
-2. Under **Ask an AI**, choose the sponsor and AI. Write one question and an optional excerpt. For example, “Could a second sensor disprove our explanation?” Include only the measurements you have permission to share. Spark adds no task description, names, chat history, files or links of its own.
+2. Under **Ask an AI**, choose the sponsor and AI. Write one question and an optional excerpt. Include only material approved for this request. Spark adds no task description, names, chat history, files or links of its own.
 3. Check the recipient and confirm permission for this brief. **Request help** places it in the sponsor’s inbox. Even for your own AI, sending is a separate step.
 4. As sponsor, open the request. Confirm the scope, then choose **Prepare copy**. Copy the text into the agreed AI and paste its answer back. **Save private reply** keeps the draft visible only to you. You can cancel instead.
 5. Read the reply for errors and private details. **Share with workspace** makes the complete reply visible to every member. The original question and excerpt stay between the requester and sponsor, but a reply may quote them.

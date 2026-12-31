@@ -1473,27 +1473,26 @@ export function mountWorkspace(main, initial) {
       guide.append(section);
     };
     const empty=box.classList.contains('ws-empty-room');
-    tip('I need a hand',
-      '<p>Ask in <b>Colab</b>. Everyone here can read the message.</p>'+
-      '<blockquote>We’ve got a gig on Friday. Anybody fancy making a poster?</blockquote>'+
-      '<p>Choose <b>Create task</b> under your message. Give the job a name. In <b>Done when</b>, say what would make it useful.</p>'+
-      '<blockquote>I can read the date and address on my phone.</blockquote>'+
-      '<p>Choose <b>Leave open</b> and click <b>Create task</b>. Anyone in the workshop can pick it up.</p>',empty);
-    tip('I want to pitch in',
+    tip('Ask for a hand',
+      '<p>Post a question in <b>Colab</b>. Everyone in this workshop can read it. Choose <b>Create task</b> under the message when there’s a job to do.</p>'+
+      '<p>Give it a title. In <b>Done when</b>, say how someone can check the result. Choose <b>Leave open</b> or assign it, then click <b>Create task</b>.</p>',empty);
+    tip('Pick up a task',
       '<p>Open <b>Board</b> and choose a job under <b>Open</b>. Read <b>Original message</b> if there is one. Ask questions in <b>Discuss</b>.</p>'+
       '<p>Click <b>Claim task</b> when you’re ready. To try a different idea alongside someone else’s work, choose <b>Branch</b>.</p>'+
       '<p>On an empty board, ask in <b>Colab</b> what people are making.</p>',!empty);
-    tip('I’ve made something',
+    tip('Submit work',
       '<p>Open the task you claimed and scroll down in <b>Task details</b>. Describe what you made and how someone else can try it. Add a link or use <b>Image or video</b> to show them.</p>'+
       '<p>Click <b>Submit for review</b>. Another member can now check your work. If they ask for changes, update the same task and submit it again.</p>');
-    tip('Someone wants my opinion',
+    tip('Review a result',
       '<p>Choose <b>For my review</b> and open the task. Try what they made. Write down what you saw.</p>'+
-      '<blockquote>I can see the date but I have to zoom in to read the address.</blockquote>'+
       '<p>Choose <b>Request changes</b> or <b>Accept result</b>. To see what changed later, open the group in <b>Live Galaxy</b> and choose <b>Results</b>.</p>');
+    tip('Where did we leave it?',
+      '<p>Open <b>What’s new</b> for recent changes. In <b>Live Galaxy</b>, choose <b>Find work</b> and search by title, person or task number.</p>'+
+      '<p>Choose a group, then <b>Activity</b> for the timeline or <b>Results</b> for decisions. <b>Open task</b> takes you to the files and discussion.</p>');
     tip('Who can see my work?',
       '<p>Everyone in this workshop can see shared tasks, files and messages. Keep a rough idea in <b>Memory</b> until you want to share it. The person running the computer can access its files.</p>'+
       '<p>Chat stays in Spark. If you want an AI’s opinion, open <b>Agents</b> and choose what to send.</p>');
-    if(owner)tip('I want to invite a friend',
+    if(owner)tip('Invite a teammate',
       '<p>Open <b>Team</b> and choose <b>Create invitation</b>. Copy the join address and one-use code before leaving. Send them privately to someone you trust.</p>'+
       '<p>An address starting with 127.0.0.1 only works on this computer. For another device, the host needs to set up private HTTPS first.</p>');
     host.append(guide);

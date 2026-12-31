@@ -1027,8 +1027,7 @@ header button.spark-how {padding:4px 5px;min-height:36px;font-size:14px;color:va
 #workspace .ws-guide details {border-bottom:1px solid var(--line);margin:0;padding:0}
 #workspace .ws-guide summary {padding:13px 0;font-weight:600;cursor:pointer;color:var(--ink);font-size:16px}
 #workspace .ws-guide details[open] summary {color:var(--accent)}
-#workspace .ws-guide p,#workspace .ws-guide blockquote {color:var(--ink);font-size:15px;line-height:1.55;margin:0 0 14px;text-wrap:pretty}
-#workspace .ws-guide blockquote {border-left:2px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0;padding:10px 14px}
+#workspace .ws-guide p {color:var(--ink);font-size:15px;line-height:1.55;margin:0 0 14px;text-wrap:pretty}
 #workspace .ws-guide button {width:100%;margin-top:16px;min-height:42px}
 @media(max-width:500px){
   header button.spark-how {padding:3px 1px;font-size:13px}

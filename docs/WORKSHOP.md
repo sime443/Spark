@@ -8,7 +8,7 @@ Building your own interface? The [workshop API](#workshop-api) also works on a d
 
 Select an individual task on the board or in the Galaxy. In **Task details**, choose **Workshop** and then **Try example**. You can try it before claiming the task. This panel needs JavaScript. **Light mode** switches the panel and any AI request you open from it. The rest of the board keeps its theme.
 
-Four sealed boxes weigh 6, 6, 6 and 2 kg. Two crates can hold 10 kg each. Will everything fit? Compare the estimate with the packing plan. Which answer would you trust? Choose **Reveal the challenge**, then **Reveal the handoff**. This fixed example contacts nobody, leaves the task untouched and cannot be submitted. Choose **Close example** to return.
+**Reveal the challenge** opens the counterexample. **Reveal the handoff** shows the final proposed response. **Close example** returns to the task. This read-only fixture makes no provider requests and cannot be submitted.
 
 ## Work on your own question
 
@@ -63,10 +63,10 @@ The following field guide uses example values. The actual `steps` array always c
     "version": 2,
     "status": "active",
     "example": false,
-    "question": "Can the boxes fit?",
-    "excerpt": "Weight limit 10 kg per crate.",
-    "first": "Estimate by weight.",
-    "second": "Try a packing plan.",
+    "question": "Does the proposed change preserve existing behaviour?",
+    "excerpt": "Existing task URLs must keep working.",
+    "first": "Inspect route definitions.",
+    "second": "Open saved task links.",
     "finding": null,
     "steps": [
       {

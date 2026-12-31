@@ -1,6 +1,6 @@
 # Private deployment and reporting
 
-Spark is an alpha for a small group whose members trust the host operator. Before inviting people, rehearse recovery with made-up tasks and decide who can administer the installation.
+Spark is an alpha for a small group whose members trust the host operator. Before inviting people, rehearse recovery on synthetic data and decide who can administer the installation.
 
 ## Who sees what
 
@@ -23,6 +23,6 @@ Spark is an alpha for a small group whose members trust the host operator. Befor
 
 ## Report privately
 
-Contact the operator or maintainer privately through the channel that supplied this build. Include the version, expected behaviour, observed behaviour and the smallest reproduction using fictional records. Withhold real messages, URLs to private hosts, sign-in details, invitation codes, provider values, exports, screenshots of real work and raw logs. If a real secret may have been exposed, notify its owner privately so it can be revoked.
+Contact the operator or maintainer privately through the channel that supplied this build. Include the version, expected behaviour, observed behaviour and the smallest reproduction using synthetic records. Withhold real messages, URLs to private hosts, sign-in details, invitation codes, provider values, exports, screenshots of real work and raw logs. If a real secret may have been exposed, notify its owner privately so it can be revoked.
 
 Do not put sensitive details into a public issue or pull request. A public security contact and a disclosure process still need the project owner's approval before publication.

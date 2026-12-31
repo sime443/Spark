@@ -1,42 +1,38 @@
-# Change Memory search
+# Memory retrieval
 
-Someone asks how to finish a sign. One reply mentions glare at dusk. Another says that matte paint helped. Searching for *glare at dusk* finds the first reply. Could **Chimera** surface the second, even though it shares none of those words?
-
-Try that change without touching the database. The same Python functions run in **Memory → Graph + Chimera** and the [data API](API.md#local-memory). The planner and the Observer's separate task comparison keep their own rules.
+**Graph** ranks matching sources. **Chimera** adds candidates from related records and explicit replies. The browser’s **Memory → Graph + Chimera** and the [data API](API.md#local-memory) use the same Python policy. The planner and Observer have separate policies.
 
 ## Compare three searches offline
 
-From the `hive` directory, open Python 3.11 or newer with `python -B -S` or `python3 -B -S`. Paste this example and finish the loop with a blank line. It needs only the standard library.
+Run with `python -B -S` from `hive/`. No database or model is required.
 
 ```python
 from hiveapp.recall_policy import Recall
 from hiveapp.recall_local import phrase_only, sibling_replies
 
-query = "glare at dusk"
+query = "stale cache"
 for index in (Recall(), Recall(graph=phrase_only), Recall(chimera=sibling_replies)):
-    root = index.add("How should we finish the sign?")
-    first = index.add("Check the glare at dusk.", parent=root)
-    other = index.add("Matte paint helped.", parent=root)
-    last = index.add("Dusk survey postponed.")
+    root = index.add("Investigate duplicate records.")
+    first = index.add("Found a stale cache.", parent=root)
+    other = index.add("Invalidate after each write.", parent=root)
+    last = index.add("Cache size increased.")
     print(index.rank("graph", query), index.rank("chimera", query))
 ```
 
-The four sources receive temporary IDs 1 through 4 in order. The two tuples are rankings **before** the app builds cards.
+IDs follow insertion order. Raw rankings precede deduplication in the interface.
 
-| Choice | Graph IDs | Chimera IDs | Other angles shown in the app |
-| --- | --- | --- | --- |
-| Both built in | `(2, 4)` | `(2, 1, 4)` | The question about the finish |
-| Graph requires a whole phrase | `(2,)` | `(2, 1, 4)` | The question, then the postponed survey |
-| Chimera picks other replies | `(2, 4)` | `(3,)` | “Matte paint helped.” |
+| Override | Graph IDs | Chimera IDs |
+| --- | --- | --- |
+| None | `(2, 4)` | `(2, 1, 4)` |
+| `graph=phrase_only` | `(2,)` | `(2, 1, 4)` |
+| `chimera=sibling_replies` | `(2, 4)` | `(3,)` |
 
-Graph normally finds matching words. Built-in Chimera can draw on earlier reply links, then the app looks for a setback, the conversation around a hit, other word matches and work on the same task. It skips duplicates. Tightening Graph frees up the postponed survey for that last column even though the Chimera ranking stayed the same.
-
-The third search changes the rule itself. [`sibling_replies`](../hive/hiveapp/recall_local.py) finds parents of ranked replies and picks another response to one of them. A shared parent can also lead to an unrelated tangent. Check the original before treating the suggestion as evidence.
+The phrase filter drops ID 4. The sibling rule recovers ID 3 through the common parent of IDs 2 and 3. Shared parentage alone does not establish relevance.
 
 ## Try it in a fork
 
-1. Use a disposable workspace with made-up text. In **Memory → Notebook**, save and share the four notes above in order without attaching a task. Use **Reply** on the first note for both the second and third notes. Search for `glare at dusk` in **Graph + Chimera**.
-2. In [`hive/hiveapp/recall_local.py`](../hive/hiveapp/recall_local.py), change only the last assignment to `CHIMERA: Ranker | None = sibling_replies`. Restart your test copy and repeat the search. Look for the matte paint reply under **Other angles**.
+1. Save the four records as shared notes in an isolated workspace. Use **Reply** on the first note for records 2 and 3. Leave records 1 and 4 unlinked. Search for `stale cache`.
+2. In [recall_local.py](../hive/hiveapp/recall_local.py), set `CHIMERA: Ranker | None = sibling_replies`. Restart the development copy. Repeat the search and inspect **Other angles**.
 3. For the Graph-only trial, restore `CHIMERA` to `None` and set `GRAPH: Ranker | None = phrase_only`. Restore both to `None` and restart to return to the original behavior. A modified file will differ from its release checksum.
 
 ### Write a ranker
