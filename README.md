@@ -1,5 +1,17 @@
 # Spark
 
+```text
+ .-------.       _____ ____  ___    ____  __ __    .-------.
+ | >_    |      / ___// __ \/   |  / __ \/ //_/    | >_    |
+ |    o7 |      \__ \/ /_/ / /| | / /_/ / ,<       |    o7 |
+ '-------'     ___/ / ____/ ___ |/ _, _/ /| |      '-------'
+/_________\   /____/_/   /_/  |_/_/ |_/_/ |_|     /_________\
+     |                      \ | /                      |
+     '-----o----------------- * -----------------o-----'
+          / \               / | \               / \
+         o---o                                 o---o
+```
+
 Spark is a workshop you host yourself. Write down an idea, split it into tasks and see who’s doing what.
 
 Work from the Board, explore the [Galaxy](docs/GALAXY.md), use a [terminal](docs/CLIENT.md) or [build your own view](examples/README.md).
@@ -25,23 +37,29 @@ We want teams to use Spark to improve Spark itself. You can already [change a se
 You should be able to go home without writing tomorrow's instructions. We want an AI orchestrator to pick up unfinished work on its own, bring in the crew and get the result checked while you're away.
 
 ```text
-        New idea or unfinished work
-                     |
-          Orchestrator (human or AI) <----+
-              /              \            |
-        Fresh AI         AI with memory   |
-              \              /            |
-                   Debate                 |
-                     |                    |
-               Workshop crew              |
-                     |                    |
-            Results + evidence            |
-                     |                    |
-             Independent review           |
-                     |                    |
-                Shared memory             |
-                     |                    |
-               Graph + Chimera -----------+
+       New idea or unfinished work
+                    |
+        Orchestrator (human or AI) <--------+
+             /             \                |
+      Fresh AI          AI with memory      |
+     ___________         ___________        |
+    /           \_______/           \       |
+   /             \     /             \      |
+  (       *       )   (       *       )     |
+   \             /     \             /      |
+    \___________/       \___________/       |
+                 \     /                    |
+                  Debate                    |
+                    |                       |
+              Workshop crew                 |
+                    |                       |
+           Results + evidence               |
+                    |                       |
+            Independent review              |
+                    |                       |
+               Shared memory                |
+                    |                       |
+             Graph + Chimera ---------------+
 ```
 
 The orchestrator can pass on a useful memory, question it or leave it out. A fresh reviewer can still spot a mistake the whole team picked up from the same note.
@@ -118,3 +136,7 @@ The default data directory is `hive/var`. Keep used installations, credentials a
 ## Development
 
 [Source layout and build](CONTRIBUTING.md) · [Checks](docs/CHECKS.md) · [Retrieval benchmark](laboratory/README.md)
+
+---
+
+Thanks to my wife for putting up with my full-blown psychosis these past few months, to all the humans I used as guinea pigs, to my fellow degementlemenas researchers, and to Adam for the classics. o7
