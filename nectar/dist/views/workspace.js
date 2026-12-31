@@ -83,13 +83,14 @@ export function mountWorkspace(main, initial) {
     (plannerURL ? '<button class="outline" id="ws-plan">'+icon('fork')+' Plan project</button>' : '')+
     '<button id="ws-add">'+icon('add')+' Add task</button></div></div>'+
     '<section id="ws-welcome" aria-labelledby="first-title" hidden>'+
-      '<div class="welcome-copy"><div class="eyebrow">New workspace</div>'+
+      '<div class="welcome-copy"><div class="eyebrow">Your workshop</div>'+
       '<h2 id="first-title">What are we making?</h2>'+
-      '<p>Give the first task a name and a way to check it. It’ll appear as a star in your Galaxy. Pick it up yourself or let someone else take it.</p>'+
+      '<p>Got a job in mind? Add it here so someone can pick it up. Still figuring it out? <button type="button" class="quiet" data-spark-tools="room" aria-haspopup="dialog">Ask in Colab</button>, the group chat.</p>'+
       '<div class="welcome-actions">'+
         '<button type="button" data-first-task>'+icon('add')+' Add first task</button>'+
         (owner?'<button type="button" class="outline" data-invite>'+icon('invite')+' Invite a teammate</button>':'')+
-      '</div></div><div class="welcome-sky"><canvas data-sky aria-hidden="true"></canvas></div></section>'+
+      '</div><button type="button" class="quiet" data-first-guide aria-haspopup="dialog">How to use Spark</button></div>'+
+      '<div class="welcome-sky"><canvas data-sky aria-hidden="true"></canvas></div></section>'+
     '<div class="ws-people" role="group" aria-label="Work by contributor"></div><div class="ws-layout"><div class="ws-left">'+
     '<div class="ws-stage"><div class="ws-bar"><div class="ws-modes"><button data-mode="map">'+icon('map')+' Galaxy</button>'+
     '<button data-mode="board">'+icon('board')+' Board</button><button data-mode="path">'+icon('path')+' Path</button>'+
@@ -118,6 +119,14 @@ export function mountWorkspace(main, initial) {
   const dialog = $('dialog');
   const status=$('#ws-live');
   document.querySelector('header .brand')?.after(status);
+  const help=document.createElement('button');
+  help.type='button';
+  help.className='quiet spark-how';
+  help.textContent='Help';
+  help.setAttribute('aria-haspopup','dialog');
+  help.title='How to use Spark';
+  help.addEventListener('click',showGuide);
+  status.after(help);
   const notify = message => {
     const n = $('#ws-notice');
     n.textContent = message;
@@ -1448,6 +1457,58 @@ export function mountWorkspace(main, initial) {
     if(!dialog.open) dialog.showModal();
     return host;
   }
+  function showGuide(){
+    if(dialog.open || saving)return;
+    const host=modal('How to use Spark');
+    const guide=document.createElement('div');
+    guide.className='ws-guide';
+    const tip=(title,body,open=false)=>{
+      const section=document.createElement('details');
+      section.open=open;
+      const summary=document.createElement('summary');
+      summary.textContent=title;
+      const copy=document.createElement('div');
+      copy.innerHTML=body;
+      section.append(summary,copy);
+      guide.append(section);
+    };
+    const empty=box.classList.contains('ws-empty-room');
+    tip('I need a hand',
+      '<p>Ask in <b>Colab</b>. Everyone here can read the message.</p>'+
+      '<blockquote>We’ve got a gig on Friday. Anybody fancy making a poster?</blockquote>'+
+      '<p>Choose <b>Create task</b> under your message. Give the job a name. In <b>Done when</b>, say what would make it useful.</p>'+
+      '<blockquote>I can read the date and address on my phone.</blockquote>'+
+      '<p>Choose <b>Leave open</b> and click <b>Create task</b>. Anyone in the workshop can pick it up.</p>',empty);
+    tip('I want to pitch in',
+      '<p>Open <b>Board</b> and choose a job under <b>Open</b>. Read <b>Original message</b> if there is one. Ask questions in <b>Discuss</b>.</p>'+
+      '<p>Click <b>Claim task</b> when you’re ready. To try a different idea alongside someone else’s work, choose <b>Branch</b>.</p>'+
+      '<p>On an empty board, ask in <b>Colab</b> what people are making.</p>',!empty);
+    tip('I’ve made something',
+      '<p>Open the task you claimed and scroll down in <b>Task details</b>. Describe what you made and how someone else can try it. Add a link or use <b>Image or video</b> to show them.</p>'+
+      '<p>Click <b>Submit for review</b>. Another member can now check your work. If they ask for changes, update the same task and submit it again.</p>');
+    tip('Someone wants my opinion',
+      '<p>Choose <b>For my review</b> and open the task. Try what they made. Write down what you saw.</p>'+
+      '<blockquote>I can see the date but I have to zoom in to read the address.</blockquote>'+
+      '<p>Choose <b>Request changes</b> or <b>Accept result</b>. To see what changed later, open the group in <b>Live Galaxy</b> and choose <b>Results</b>.</p>');
+    tip('Who can see my work?',
+      '<p>Everyone in this workshop can see shared tasks, files and messages. Keep a rough idea in <b>Memory</b> until you want to share it. The person running the computer can access its files.</p>'+
+      '<p>Chat stays in Spark. If you want an AI’s opinion, open <b>Agents</b> and choose what to send.</p>');
+    if(owner)tip('I want to invite a friend',
+      '<p>Open <b>Team</b> and choose <b>Create invitation</b>. Copy the join address and one-use code before leaving. Send them privately to someone you trust.</p>'+
+      '<p>An address starting with 127.0.0.1 only works on this computer. For another device, the host needs to set up private HTTPS first.</p>');
+    host.append(guide);
+    if(!watching && !replay){
+      const ask=document.createElement('button');
+      ask.type='button';
+      ask.textContent='Open Colab';
+      ask.addEventListener('click',()=>{
+        dialog.close();
+        $('.ws-assist [data-spark-tools="room"]').click();
+      });
+      guide.append(ask);
+    }
+    dialog.scrollTop=0;
+  }
   function showCatchUp(){
     const host=modal('While you were away');
     catchUpPanel(host,live,person,actionText,timeLabel,(id,event)=>{
@@ -1907,6 +1968,7 @@ export function mountWorkspace(main, initial) {
         makeTask:message=>addTask(null,false,null,false,message),
       }}));
     }
+    else if('firstGuide' in d)showGuide();
     else if('firstTask' in d)addTask();
     else if('invite' in d)invite();
     else if('unread' in d)showCatchUp();

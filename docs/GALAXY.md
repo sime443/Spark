@@ -1,6 +1,8 @@
 # Follow work in the Live Galaxy
 
-Open **Live Galaxy** from the workspace title, or add `/?galaxy=live` to your installation's origin. Use the same signed-in account. The view on the [front page](../README.md) shows a fictional workspace with forty tasks across twelve groups.
+Open **Live Galaxy** next to the workshop name. If you have a task in mind, choose **Find work** and type a few words. Try following [one poster from start to finish](FRIDAY.md) or look around [a busy night market](galaxy.png) with forty tasks across twelve groups. Both examples use fictional teams.
+
+To bookmark the map, add `/?galaxy=live` to your installation's address. Use the same signed-in account.
 
 ## Offline tour
 

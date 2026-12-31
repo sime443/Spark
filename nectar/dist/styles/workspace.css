@@ -1016,10 +1016,27 @@ div.paint-strip {display:flex;padding:0;border-radius:8px;height:52px;overflow:h
   margin:16px 0 22px;
 }
 .welcome-copy p {max-width:42ch;color:var(--ink);font-size:clamp(15px,1.3vw,18px);line-height:1.58;margin-bottom:28px}
+#workspace .welcome-copy p button {display:inline;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding:0;white-space:nowrap;min-height:0}
 .welcome-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #workspace .welcome-actions button {padding:12px 17px;border-radius:10px}
 #workspace [data-first-task] {background:var(--button);color:var(--button-text);font-weight:600}
 #workspace [data-first-task]:hover {background:var(--pressed)}
+header button.spark-how {padding:4px 5px;min-height:36px;font-size:14px;color:var(--ink);font-weight:550;white-space:nowrap;flex-shrink:0}
+#workspace [data-first-guide] {padding:8px 0;margin-top:10px;font-size:15px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#workspace dialog:has(.ws-guide) {width:min(535px,95vw)}
+#workspace .ws-guide details {border-bottom:1px solid var(--line);margin:0;padding:0}
+#workspace .ws-guide summary {padding:13px 0;font-weight:600;cursor:pointer;color:var(--ink);font-size:16px}
+#workspace .ws-guide details[open] summary {color:var(--accent)}
+#workspace .ws-guide p,#workspace .ws-guide blockquote {color:var(--ink);font-size:15px;line-height:1.55;margin:0 0 14px;text-wrap:pretty}
+#workspace .ws-guide blockquote {border-left:2px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0;padding:10px 14px}
+#workspace .ws-guide button {width:100%;margin-top:16px;min-height:42px}
+@media(max-width:500px){
+  header button.spark-how {padding:3px 1px;font-size:13px}
+  body.live-board header nav {gap:7px}
+}
+@media(max-width:365px){
+  body.live-board header nav .nav-end span {max-width:13vw}
+}
 .welcome-sky {position:relative;align-self:stretch;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#20274c5e,transparent 58%)}
 .welcome-sky canvas {mask-image:linear-gradient(to right,transparent,#000 17%)}
 

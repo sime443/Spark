@@ -35,14 +35,14 @@
 {% if can_submit %}<section><h2>Return your work</h2>
   <form class="stack" method="post" action="{% url 'act' brick.pk %}">{% include "action_fields.html" with action="submit" %}
     <label>Result type<select name="kind">{% for key, name in kinds %}<option value="{{ key }}" {% if submission.kind == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
-    <label>What did you deliver or learn?<textarea name="summary" maxlength="4000" rows="2" required>{{ submission.summary }}</textarea></label>
-    <label>Evidence or steps to check<textarea name="evidence" maxlength="4000" rows="2" required placeholder="Paste a GitHub pull request or commit link, or explain how to check your work.">{{ submission.evidence }}</textarea></label>
-    <small>Members can read this evidence. Keep private data out. Accepting a result never merges code.</small>
-    <label>Peer check<select name="peer_mode">
+    <label>What did you make or find out?<textarea name="summary" maxlength="4000" rows="2" required>{{ submission.summary }}</textarea></label>
+    <label>How can someone check it?<textarea name="evidence" maxlength="4000" rows="2" required placeholder="Tell them what to try and what to look for. Add a link if it helps.">{{ submission.evidence }}</textarea></label>
+    <small>Everyone in this workshop can see what you share. Leave out private details.</small>
+    <label>Review<select name="peer_mode">
       <option value="">Standard review</option>
       {% include "peer_options.html" %}
     </select></label>
-    <small>History checks run here. AI questions wait for a local operator.</small>
+    <small>Another member will need to check your work. {% if peer_modes|length > 1 %}If you ask an AI, the person running Spark must send the question.{% endif %}</small>
     <details {% if submission.next_title or submission.next_criteria %}open{% endif %}><summary>Propose a follow-up task</summary><div class="stack">
       <label>Next task<input name="next_title" maxlength="160" value="{{ submission.next_title }}"></label>
       <label>Done when<textarea name="next_criteria" maxlength="2000" rows="2">{{ submission.next_criteria }}</textarea></label></div></details>

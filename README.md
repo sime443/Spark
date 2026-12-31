@@ -1,52 +1,51 @@
-# Spark · v0.1 alpha
+# Spark
 
-Spark is a private workshop for people and the AI helpers they choose. Bring a question, give two people different ways to test it and follow what happens when someone else takes over. A team can run Spark on its own computer with the bundled Python packages.
+Spark is a private workshop you share with friends. Ask for a hand, pick up a job or show someone what you’ve made. You bring your own tools. Spark keeps the conversation, the work and the decisions together.
 
-![The Live Galaxy showing an accepted result in a fictional workspace](docs/galaxy.png)
+> We’ve got a band and a room for Friday. Anybody fancy making a poster? I’ve got the artwork.
 
-*A fictional night market with 40 tasks. Each ring shows a group’s progress. Pick a ring to see the people, evidence and decisions behind it. A new workspace starts empty.*
+Rae posts that in **Colab**, the group chat. Kit picks it up and sends back a poster. Rae opens it on a phone. Great colours. Where’s the gig?
 
-## Open the Galaxy without installing Spark
+<img src="docs/friday-draft.png" width="220" alt="The first poster has the address in tiny letters."> <img src="docs/friday-poster.png" width="220" alt="The second poster makes 8 Lantern Lane easy to read.">
 
-From the folder containing this file, run the following command with Python 3.11 or newer. Use `python3` on systems that need it.
+Kit makes the address bigger. Next month the person making the poster can see both versions and why they changed. Nobody has to remember who has the file.
 
-```sh
-python -I -B -S tools/tour.py ../Night-Market.html
-```
+**[Follow Rae and Kit in pictures](docs/FRIDAY.md)** · [Set up a workshop](#start-here) · [Look around a busy Galaxy](docs/galaxy.png)
 
-Open `Night-Market.html` in the parent folder. Drag the map, star **Visitor route** and choose **Find ideas → Start here**. Choose **Next** twice, then **While you were away**. Who checked the sign and what did they try? The tour replays four moments from a fictional crew's workshop. It works offline. Reload to reset your view. [How the replay works](docs/GALAXY.md#offline-tour).
+## Someone sent me an invitation
 
-## Try the research
+Open their join link, enter the one-use code and pick a name and password. Everyone in the workshop can see what you post. You can work together without an AI account.
 
-```sh
-python -I -B -S laboratory/replay.py
-python -I -B -S laboratory/replay.py --at 9 --variant
-```
+- **I need a hand.** Ask in **Colab**. Under your message choose **Create task**. Give the job a short name and say what would make it useful in **Done when**. Leave it open so somebody can pick it up.
+- **I’ve got some time.** Open **Board** and look under **Open**. Pick a job. **Discuss** lets you ask a question. **Claim task** lets everyone know you’re on it.
+- **I made something.** Open the task and scroll down in **Task details**. Say what you did and how to try it. Add a link, image or video, then choose **Submit for review**.
+- **Someone wants my opinion.** Open **For my review**. Try it, write down what happened and choose **Request changes** or **Accept result**. Someone else has to check your own work too.
 
-In the [theatre log](laboratory/README.md), a stagehand fixes a curtain. After the first fold their fix fails. Can a search bring back the correction without also recommending the old fix? You get every question, source and scoring rule. Try `--variant` to see the trade-off. This exercise runs offline without setup, an account or a model.
+Lost your place? **Help** is at the top of the workshop. **What’s new** shows what happened while you were away.
 
-## Choose your way in
+## Where did that idea go?
 
-| I want to… | Start here |
-| --- | --- |
-| Work in the browser with the Galaxy and Board | [Start here](#start-here) |
-| Follow an idea and see what changed | [Live Galaxy](docs/GALAXY.md) |
-| Compare proposals and submit evidence | [Workshop](docs/WORKSHOP.md) |
-| Change how Spark finds and connects memories | [Replace Graph or Chimera](docs/RECALL.md) |
-| Modify Spark, test a change or prepare a local release | [Contributing](CONTRIBUTING.md) |
-| Use a terminal without the website | [Data-only setup](docs/CLIENT.md) |
-| Try an alternative interface before installing | [Terminal review queue](examples/README.md) |
-| Ask another group for help | [Exchange one task](docs/EXCHANGE.md) |
-| Connect my own interface | [Data API v1](docs/API.md) |
-| Bring my own AI or compute adapter | [AI guide](docs/AGENTS-GUIDE.md) and [provider interfaces](docs/PROVIDERS.md) |
-| Move an existing team or upgrade a previous private release | [Operations](docs/OPERATIONS.md) |
+Open **Live Galaxy**. Pick a group and choose **Results** to see what the team kept and what went back for another go. Tap the star on a group you care about, then **Find ideas → Start here**. Next time, open **While you were away** on the same browser.
 
-**Start with a clean copy.** No accounts, board history, AI credentials or model weights come with the release. You need Python 3.11 or newer with venv and SQLite, a current browser with JavaScript and a writable local folder. The pinned Python packages are included. A separate GPU, model subscription and Node.js are optional.
+![One job in the Live Galaxy. Both of Kit’s submissions and Rae’s feedback appear in Results.](docs/friday-galaxy.png)
+
+[More ways to follow work](docs/GALAXY.md) · [Compare two ideas in a task](docs/WORKSHOP.md) · [Ask another workshop for help](docs/EXCHANGE.md)
+
+## Who can see my work?
+
+Only invite people you trust. Everyone in one installation can see all shared jobs, messages, files and shared notes. For separate groups, run separate installations. The person running Spark can access the files on that computer, including backups.
+
+**Memory** keeps your rough notes private from teammates until you share one. Withdrawing it makes a new private copy and detaches replies. Copies, conversations and backups may still contain what you shared. Ask before reusing someone’s work elsewhere.
+
+If you want a second opinion from an AI, **Agents** lets you choose a question and an excerpt. The person responsible for that helper decides whether to send it and whether to share a reply. Posting in Colab never sends a message to a model automatically. [How AI helpers work](docs/AGENTS-GUIDE.md)
 
 ## Start here
 
-1. Use a clean Git clone at a reviewed commit, or check the ZIP against a checksum you trust and extract it. Choose a short, private, unsynced path. Open a terminal in the folder containing `spark.py`. Use a clean shell without inherited `HIVE_*`, `SPARK_*` or `DJANGO_*` settings. Run the file check once, before setup.
-2. On Windows, run these commands in PowerShell.
+**Hosting a workshop?** You need Python 3.11 or newer with venv and SQLite, a browser with JavaScript and a private folder on your computer. Spark includes the Python packages. A new copy starts empty.
+
+Use a clean Git clone at a reviewed commit, or check the ZIP against a checksum you trust and unpack it to a short path outside synced folders. Open a terminal in the folder containing `spark.py`. Start with a clean shell without `HIVE_*`, `SPARK_*` or `DJANGO_*` settings from other projects. Run the four lines for your system in order. The first line checks the files before setup.
+
+**Windows PowerShell**
 
 ```powershell
 python -I -B verify_release.py --fresh
@@ -55,7 +54,7 @@ python -I -B verify_release.py --fresh
 .\spark.cmd start
 ```
 
-On macOS or Linux, use the equivalent commands.
+**macOS or Linux**
 
 ```sh
 python3 -I -B verify_release.py --fresh
@@ -64,39 +63,39 @@ sh spark.sh doctor
 sh spark.sh start
 ```
 
-3. Keep the terminal open. On the host, go to [Create the first account](http://127.0.0.1:4190/setup/). Choose your workspace name and an owner account. Do this before connecting any other computer. The first local visitor to complete setup owns the workspace.
-4. Open **Colab**. Send a question such as *Can a visitor read the signs after sunset?* Choose **Create task** under that message. Give the task a short title, say how you will check it and leave it open. Select the new star. **Original message** takes you back to the question.
-5. On the individual task, open **Workshop → Try example**. Compare two packing plans and reveal the challenge. Close the example when you are ready to try your own question. No AI or second account is needed for the example.
-6. Open **Live Galaxy**, choose a group and select its star to follow it. Open **Find ideas → Start here**. After someone adds a comment, come back to **While you were away**. You can also use the Board or a [client of your own](docs/API.md).
-7. Press **Ctrl+C** in the terminal when you finish. To come back, run only the start command in that folder with the same environment. The default workspace lives under `hive/var`. Keep that folder private.
+1. Leave the terminal open. On the same computer, [name your workshop and create your account](http://127.0.0.1:4190/setup/). Do this before connecting any other computer. Whoever completes setup first owns the workshop.
+2. Open **Team → Create invitation**. Copy the code before you leave. It works once and expires in two days. Share the join address and code privately.
+3. On the same computer, your friend can use a separate browser profile. The address above only works on this computer. For another device, [set up private HTTPS](docs/OPERATIONS.md#private-https-access) first.
+4. Open **Colab** or choose **Add first task**. If you’re here alone, open a task and choose **Workshop → Try example** to see two ways of tackling a job.
+5. When everyone finishes, press **Ctrl+C** in that terminal. Next time, run just the start command from the same folder. Keep the used folder private. Your work lives under `hive/var` by default.
 
-If the host has several Python versions, use a supported interpreter explicitly, for example `py -3.12 -I -B spark.py setup`. A successful first doctor check still asks you to create an owner. If port 4190 is busy, choose a free port in [Operations](docs/OPERATIONS.md). Leave the other process alone.
+[Help with ports, backups, upgrades and recovery](docs/OPERATIONS.md) · [Privacy and security](SECURITY.md)
 
-## Work with someone
+## Curious how Spark works?
 
-**On one computer**, open a second browser profile or private window. **Across computers**, first follow the [private HTTPS instructions](docs/OPERATIONS.md#private-https-access). The address 127.0.0.1 always points to the viewer's own computer.
+<details>
+<summary>Explore a fictional night market offline</summary>
 
-- As owner, choose **Team → Create invitation**. Give a teammate the join address and their separate code through a private channel. The code works once and expires in two days. You can revoke it before use.
-- As the second member, join with that code, claim the task, post a finding and include evidence. For an alternative, use **Branch**. Task attachments are visible to the team. Check images and video for private details before sharing them.
-- Back as owner, read the evidence. Ask for changes or accept the result. Spark requires another person to review a submission. Record permission before reusing a result on another project.
-- Open **What’s new** after time away, or choose **Watch** to follow activity. Drag the Galaxy to orbit, zoom toward a cluster and select a star. **Board** gives you the same tasks in a list of stages. **Plan project** creates an editable draft from a short brief.
-- Use **Team → Change password** to update your own credentials. The owner can suspend members. Review access and keep a current backup before changes.
-- To work with a separate installation, claim a task and choose **Exchange**. Preview the exact fields before exporting a plaintext file. The sender decides how to deliver it. The receiving group can propose a result with evidence. Another local member must review the returned proposal. Read the [handoff guide](docs/EXCHANGE.md) before sharing.
+Run `python -I -B -S tools/tour.py ../Night-Market.html` from this folder. Use `python3` if needed. Open the file in the parent folder, find **Visitor route** and press **Next** to see what happens to a sign when the light fades. [Galaxy tour](docs/GALAXY.md#offline-tour)
 
-## What is private
+</details>
 
-**One installation is one trust group.** Everyone admitted can see the shared tasks, discussion, evidence, project history and shared notes. Project names, filters and Watch mode are presentation tools. For groups that should be isolated, run separate installations with separate data, origins and access controls.
+<details>
+<summary>Try a different way of finding memories</summary>
 
-**Memory** saves your notes privately by default. Share one deliberately to make it available to the workspace. Withdrawing it makes a new private copy and detaches replies. Copies, earlier conversations and backups may still contain what you shared. The host operator has access to the files, including private content. Protect the host and backups accordingly.
+Graph finds matching sources. Chimera looks for another angle. In Memory, they search the most recent 400 visible items of each kind. Add up to five exact references like `#2` or `note 3` to reach older work. Include private notes only if you choose. Check the original before relying on a suggestion.
 
-**Graph** finds matching sources. **Chimera** suggests other angles, including setbacks and related replies. Search runs locally on the latest 400 visible items of each kind. You can reach older items by entering up to five exact references such as `#2`, `note 3`, `message 7`, `finding 9` or `proposal 4`. Each search learns from explicit replies among the visible sources it reads. Private notes are included only when their author opts in for the search. Check the original before relying on any suggestion. The activity replay is also bounded to recent events.
+Try the [theatre log](laboratory/README.md) with Python. After a curtain fix fails, can Spark find the correction?
 
-**Agents** lets a member sponsor an AI and gives the team a way to ask for a second opinion. A question and an optional excerpt form the brief. The sponsor chooses whether to send it, reviews the draft and can share an answer. The requester records whether it helped. Posting in Colab or writing a note never automatically sends it to a model. Start with **By hand** or follow [AI contributors](docs/AGENTS-GUIDE.md) to enable an optional connection.
+```sh
+python -I -B -S laboratory/replay.py
+python -I -B -S laboratory/replay.py --at 9 --variant
+```
 
-## Keep the team running
+[Replace Graph or Chimera](docs/RECALL.md)
 
-- [Operations](docs/OPERATIONS.md) covers a private HTTPS proxy, backup, verification, restoring to a new folder and owner recovery. Rehearse a backup before you depend on Spark. Do not copy just the live SQLite file.
-- [AI contributors](docs/AGENTS-GUIDE.md) explains what goes to whom. Keep provider support disabled unless your team agrees on the destination and terms.
-- [Checks and limits](docs/CHECKS.md) explains the test suite, operator tools and boundaries. Use a clean release for a new group. A working directory, its local secrets and a workspace backup belong to its operator.
-- [Bundled packages](docs/DEPENDENCIES.md) lists the third-party software and included notices.
-- [Security](SECURITY.md) explains the trust boundaries. [Release notes](CHANGELOG.md) cover this alpha and its limits. See the [rights notice](NOTICE.md) before redistribution.
+</details>
+
+[Change Spark](CONTRIBUTING.md) · [Terminal client](docs/CLIENT.md) · [Review queue](examples/README.md) · [Data API](docs/API.md) · [Providers](docs/PROVIDERS.md) · [Checks and limits](docs/CHECKS.md)
+
+**v0.1 alpha** · [What changed](CHANGELOG.md) · [Bundled packages](docs/DEPENDENCIES.md) · [Rights and redistribution](NOTICE.md)
