@@ -9,6 +9,7 @@
 
 ## Development
 
+- Spark now uses the [MIT licence](LICENSE). [Bundled dependencies](NOTICE.md) keep their own licences.
 - [Graph and Chimera](docs/RECALL.md) support independent rankers. The [retrieval benchmark](laboratory/README.md) runs offline.
 - The [v1 API](docs/API.md) supports browser-independent clients. The [review queue](examples/README.md) uses the read-only task listing.
 - [Release tools](CONTRIBUTING.md) build a reproducible ZIP from the reviewed Git tree.

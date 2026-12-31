@@ -16,7 +16,7 @@ Spark is a workshop you host yourself. Write down an idea, split it into tasks a
 
 Work from the Board, explore the [Galaxy](docs/GALAXY.md), use a [terminal](docs/CLIENT.md) or [build your own view](examples/README.md).
 
-**v0.1 alpha** · [Install](#start-here) · [Join a workshop](docs/USAGE.md#join-or-invite) · [How Spark evolves](#how-spark-evolves) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Distribution status](NOTICE.md)
+**v0.1 alpha** · [Install](#start-here) · [Join a workshop](docs/USAGE.md#join-or-invite) · [How Spark evolves](#how-spark-evolves) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [MIT licence](LICENSE)
 
 ## How Spark evolves
 
@@ -51,7 +51,7 @@ You should be able to go home without writing tomorrow's instructions. We want a
                  \     /                    |
                   Debate                    |
                     |                       |
-              Workshop crew                 |
+            Agents and humans               |
                     |                       |
            Results + evidence               |
                     |                       |
@@ -131,7 +131,7 @@ A different member reviews the submission. A change request keeps the task, prev
 
 The default data directory is `hive/var`. Keep used installations, credentials and backups private. All members can read shared work. Private notes and drafts are visible to their authors through Spark. The host operator can access the underlying files. Use separate installations for groups that need isolation.
 
-[Operations and recovery](docs/OPERATIONS.md) · [Security](SECURITY.md) · [Dependencies](docs/DEPENDENCIES.md) · [Release notes](CHANGELOG.md)
+[Operations and recovery](docs/OPERATIONS.md) · [Security](SECURITY.md) · [Dependencies](docs/DEPENDENCIES.md) · [Notices](NOTICE.md) · [Release notes](CHANGELOG.md)
 
 ## Development
 

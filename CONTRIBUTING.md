@@ -1,6 +1,8 @@
 # Contributing to Spark
 
-Start with a clean copy approved for your use. Before sharing this alpha or accepting contributions, check [distribution status](NOTICE.md). Keep your live workshop in a separate directory. A fork needs no original operator, chat archive, account or model configuration.
+Start with a clean clone. Keep your live workshop in a separate directory. A fork needs no original operator, chat archive, account or model configuration.
+
+Contribute work you can share under the [MIT licence](LICENSE). Keep [third-party notices](NOTICE.md) with the software they cover.
 
 ## Local setup
 
