@@ -4,6 +4,40 @@ Use a workshop when two approaches might disagree. You can fill all four roles y
 
 Building your own interface? The [workshop API](#workshop-api) also works on a data-only server.
 
+## How we use Spark
+
+We use three roles. You can run all three with one model in separate sessions, mix local and hosted models, or bring in a teammate. The orchestrator handles the last two steps in the panel.
+
+| Job | Where in Workshop | What to do |
+| --- | --- | --- |
+| Fresh reviewer | First worker | Use the question and current evidence. Give a likely explanation and a way to prove it wrong. |
+| Reviewer with memory | Second worker | Read an earlier decision or result. Say what still applies and what might have changed. |
+| Orchestrator | Challenge, then Handoff | Read both notes. Pick one check, name who can run it and say how the outcome would change the next step. |
+
+### Try it on an unread update
+
+Claim a task and open **Task details → Workshop**.
+
+| Field | Enter |
+| --- | --- |
+| What are you trying to decide? | I clicked Mark all seen in the Galaxy. One update still shows as unread. Is that a bug? |
+| First worker’s job | Give two explanations. What observation would distinguish them? |
+| Second worker’s job | The [Galaxy guide](GALAXY.md#come-back-tomorrow) says the list freezes when opened. Predict which updates should stay unread. What would contradict the guide? |
+
+Leave **Excerpt for all four roles** empty. Both workers see that field. To use your own history, find a relevant note with [Graph and Chimera](RECALL.md), check the source and put a short, approved extract in **Second worker’s job** only.
+
+Choose **Start workshop**. For AI help, check **Preview AI brief** for each worker. Use a fresh session with saved memory and project access disabled for the first worker. Spark controls the brief, but it can't clear a model's existing context. Keep the answers separate until you've saved both notes.
+
+In **Challenge**, write down what would prove the guide wrong. Then try it in the [Galaxy](GALAXY.md#come-back-tomorrow).
+
+1. If this is your first visit, choose **Find ideas → Start here**.
+2. Have a teammate update a task. Open **While you were away** and leave it open.
+3. Ask them to update a second task. When **New updates** appears, leave it alone. Click **Mark all seen** and reopen the list.
+
+In **Handoff**, record which updates remain unread. The guide predicts only the second one. If you see something else, include both task numbers and the order of events so someone else can reproduce it.
+
+The [sponsor](AGENTS-GUIDE.md) approves each AI request and decides whether to share the reply. You choose what to submit. A different person reviews the result.
+
 ## Try it without an AI
 
 Select an individual task on the board or in the Galaxy. In **Task details**, choose **Workshop** and then **Try example**. You can try it before claiming the task. This panel needs JavaScript. **Light mode** switches the panel and any AI request you open from it. The rest of the board keeps its theme.

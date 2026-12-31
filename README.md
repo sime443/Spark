@@ -1,8 +1,10 @@
 # Spark
 
-Self-hosted workshop for small teams. Turn a chat message into a task, assign it, attach work and get a second person to review it. The Board, Galaxy and terminal client read from the same database.
+Spark is a self-hosted workshop for small teams. Turn a chat message into a task, compare proposed fixes and keep the evidence with the decision.
 
-**v0.1 alpha** · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Distribution status](NOTICE.md)
+Want a second opinion? Give two people or models the same problem. Give only one of them the notes from last time.
+
+**v0.1 alpha** · [How we use Spark](docs/WORKSHOP.md#how-we-use-spark) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Distribution status](NOTICE.md)
 
 ## Start here
 
