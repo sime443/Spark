@@ -1,4 +1,10 @@
-# Read-only review queue
+# Examples
+
+## Try an idea
+
+Open [first-idea.html](first-idea.html) in a browser. Type something you want to make or click **Try an example**. Add a task and tick the box when you’ve done it. The list stays in the tab until you reload.
+
+## Read-only review queue
 
 This terminal view scans the [v1 task list](../docs/API.md#from-a-message-to-reviewed-work) for tasks in `review`. It sorts by local task ID. Use `show 16` in the [Spark terminal](../docs/CLIENT.md) to inspect task 16 before deciding whether you can review it. The list includes your own submissions. Check the author on the current pending finding. You can only review someone else's work.
 

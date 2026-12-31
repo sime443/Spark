@@ -3,6 +3,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {createHash} from "node:crypto";
 
 class Element extends EventTarget {
   constructor(tag) {
@@ -49,6 +50,34 @@ const source = await readFile(asset, "utf8") +
 const {example, workbench, result, askAI, requestFields, nextStep} =
   await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
 
+test("the standalone demo accepts a real idea, starts over and needs no server", async () => {
+  const html = await readFile(new URL("../../examples/first-idea.html", import.meta.url), "utf8");
+  const script = html.split("<script>")[1].split("</script>")[0];
+  assert.ok(html.includes("default-src 'none'"));
+  assert.ok(html.includes("script-src 'sha256-" + createHash("sha256").update(script).digest("base64") + "'"));
+  assert.doesNotMatch(script, /\b(?:fetch|import)\s*\(|innerHTML|Storage/);
+  const items = Object.fromEntries([...html.matchAll(/<(\w+) id="(\w+)"/g)]
+    .map(([, tag, id]) => [id, new Element(tag)]));
+  const form = new Element("form");
+  items.idea.textContent = "What do you want to make?";
+  Function("document", script)({...document, getElementById:id => items[id], querySelector:() => form});
+  const submit = value => { items.entry.value = value; form.onsubmit({preventDefault() {}}); };
+  submit("   ");
+  assert.equal(items.idea.textContent, "What do you want to make?");
+  submit("My own idea");
+  submit("<b>Try it</b>");
+  assert.equal(items.idea.textContent, "My own idea");
+  assert.equal(items.tasks.children.length, 1);
+  assert.ok(items.tasks.byLabel("<b>Try it</b>"));
+  assert.ok(items.tasks.all.some(c => c.type === "checkbox"));
+  items.reset.onclick();
+  assert.equal(items.tasks.children.length, 0);
+  assert.equal(items.sample.hidden, false);
+  items.sample.onclick();
+  assert.match(items.idea.textContent, /dark mode/);
+  assert.equal(items.tasks.children.length, 2);
+});
+
 const data = {version:8, session:{id:5, revision:3}};
 const steps = [
   {role:"first", label:"First worker", status:"ready", actions:["answer"]},
@@ -60,11 +89,14 @@ const steps = [
 test("a worked example offers no send or submission and closes at its own revision", () => {
   const panel = new Element("div");
   let closed = false;
-  const session = {question:"Can they fit?", excerpt:"<b>20 kg</b>",
+  const session = {question:"Why is this page bright again?", excerpt:"<b>Dark mode</b>",
+    first:"Follow the computer", second:"Remember my choice",
     steps:steps.map(s => ({...s, answer:s.label}))};
   example(panel, session, () => { closed = true; });
   assert.equal(panel.forms.length, 0);
   assert.ok(panel.byLabel(session.excerpt));
+  assert.ok(panel.byLabel(session.first) && panel.byLabel(session.second));
+  assert.ok(panel.byLabel("How would you check?") && panel.byLabel("What would you change?"));
   assert.deepEqual(panel.all.filter(n => n.tag === "button").map(n => n.textContent), ["Close example"]);
   panel.byLabel("Close example").fire("click");
   assert.ok(closed);

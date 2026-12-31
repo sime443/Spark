@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VBpkESWAl2lCBzsNwDtI2GIPGfv2+yQUrBZzu+/J90I='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Your first idea · Spark</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #0d1117; color: #eef3fa; color-scheme: dark; font: 16px/1.5 system-ui, sans-serif }
+  main { width: min(100% - 32px, 620px); margin: clamp(24px, 13vh, 124px) auto }
+  header, form, label { display: flex; align-items: center; gap: 10px }
+  header { color: #ffd38a; font-weight: 650 }
+  header span { color: #a7b3c3; font-weight: 400 }
+  h1 { font-size: clamp(23px, 5vw, 32px); line-height: 1.22; letter-spacing: -.025em; margin: 24px 0 18px; overflow-wrap: anywhere }
+  input, button { font: inherit }
+  input[type=text] { flex: 1; min-width: 0; padding: 11px 13px; border: 1px solid #495563; border-radius: 8px; background: #161d26; color: inherit }
+  input::placeholder { color: #acb7c8 }
+  button { cursor: pointer; border: 0; background: none; color: #8bc6ff; padding: 9px 0 }
+  button:hover { text-decoration: underline }
+  button[type=submit] { background: #ffd38a; color: #181309; font-weight: 650; border-radius: 8px; padding: 12px 19px }
+  :focus-visible { outline: 2px solid #85c6ff; outline-offset: 3px }
+  ul { padding: 0; list-style: none }
+  label { padding: 10px 0; border-top: 1px solid #29313e; cursor: pointer; overflow-wrap: anywhere }
+  input[type=checkbox] { margin: 0; width: 20px; height: 20px; flex: none; accent-color: #85dec0 }
+  :checked + span { text-decoration: line-through; color: #a7b3c3 }
+  #reset { margin-left: auto; font-size: 14px; font-weight: 400 }
+  #tip { margin: 20px 0 6px }
+  footer { margin-top: 22px; color: #a7b3c3; font-size: 14px }
+</style>
+</head>
+<body>
+<main>
+  <header>✦ Spark <span>Demo</span><button id="reset" hidden>Start over</button></header>
+  <h1 id="idea">What do you want to make?</h1>
+  <ul id="tasks" aria-label="Tasks" aria-live="polite"></ul>
+  <p id="tip" hidden>What’s one thing you could try?</p>
+  <form autocomplete="off">
+    <input id="entry" type="text" aria-labelledby="idea" placeholder="One sentence is enough" maxlength="180" required>
+    <button id="submit" type="submit">Start</button>
+  </form>
+  <button id="sample">Try an example</button>
+  <footer>This demo stays in this tab. Reloading clears it.</footer>
+  <noscript>Turn on JavaScript to try the demo.</noscript>
+</main>
+<script>
+  const find = id => document.getElementById(id);
+  const entry = find('entry'), tasks = find('tasks');
+  const question = find('idea').textContent;
+  function start(title) {
+    find('idea').textContent = title || question;
+    find('sample').hidden = Boolean(title);
+    find('reset').hidden = find('tip').hidden = !title;
+    find('tip').textContent = 'What’s one thing you could try?';
+    find('submit').textContent = title ? 'Add' : 'Start';
+    entry.setAttribute('aria-labelledby', title ? 'tip' : 'idea');
+    entry.placeholder = title ? 'Add a task' : 'One sentence is enough';
+    tasks.replaceChildren();
+    entry.value = '';
+    entry.focus();
+  }
+  function add(text) {
+    const row = document.createElement('li'), label = document.createElement('label');
+    const box = document.createElement('input'), name = document.createElement('span');
+    box.type = 'checkbox';
+    name.textContent = text;
+    label.append(box, name);
+    row.append(label);
+    tasks.append(row);
+    find('tip').textContent = 'Add another task or tick one off.';
+    entry.value = '';
+    entry.focus();
+  }
+  document.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const text = entry.value.trim();
+    if (!text) return entry.focus();
+    if (find('sample').hidden) add(text);
+    else start(text);
+  };
+  find('sample').onclick = () => {
+    start('I want dark mode to stay on.');
+    add('Put a light switch at the top of the page.');
+    add('Remember my choice when I come back.');
+  };
+  find('reset').onclick = () => start('');
+</script>
+</body>
+</html>

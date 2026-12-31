@@ -172,15 +172,15 @@ function brief(parent, draft, save) {
 function example(parent, session, close) {
   const [first, second, challenge, handoff] = session.steps;
   const pair = el("div", "wk-pair");
-  for (const [label, step] of [["Estimate", first], ["Packing plan", second]]) {
+  for (const [label, step] of [[session.first, first], [session.second, second]]) {
     const card = el("div", "wk-box wk-stack");
     card.append(caption(label), text(step.answer));
     pair.append(card);
   }
-  const reveal = details("Reveal the challenge", text(challenge.answer));
-  const result = details("Reveal the handoff", text(handoff.answer));
-  parent.append(caption("Worked example · No AI"), el("h3", "", session.question), text(session.excerpt),
-    pair, hint("Which answer would you trust? What assumption would you check first?"),
+  const reveal = details("How would you check?", text(challenge.answer));
+  const result = details("What would you change?", text(handoff.answer));
+  parent.append(caption("Example"), el("h3", "", session.question), text(session.excerpt),
+    pair,
     reveal, result, button("Close example", close));
 }
 
@@ -310,13 +310,13 @@ function landing(parent, data, draft, save, leave) {
     parent.append(hint("Choose an active, individual task to start a workshop."), button("Return to task", leave));
     return;
   }
-  parent.append(el("h3", "", "Compare two approaches"),
-    text("Try two answers, challenge their assumptions and decide what to submit for review. Work by hand or ask a sponsored AI for one role at a time."));
+  parent.append(el("h3", "", "Compare two ideas"),
+    text("Write down both ideas and try something that tells them apart. You can ask an AI for help."));
   if (actions.includes("example")) {
     const demo = el("div", "wk-demo wk-box");
     const info = el("div");
-    info.append(el("strong", "", "Will four boxes fit in two crates?"),
-      hint("Worked example · No AI or changes to the task"));
+    info.append(el("strong", "", "Why do I have to turn dark mode on every morning?"),
+      hint("Try it here. Your task stays as it is."));
     demo.append(info, button("Try example", () => save("example")));
     parent.append(demo);
   }

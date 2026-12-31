@@ -1,8 +1,10 @@
 # Using Spark
 
-[Hosting your own workshop](../README.md#start-here) · [Keyboard and map controls](GALAXY.md#move-around) · [Terminal commands](CLIENT.md)
+**Just looking?** Open [the demo](../examples/first-idea.html) from your copy of Spark. Type an idea, click **Start**, then add a task. The list clears when you reload.
 
-[Start your first task](../README.md#your-first-task) · [Work with a human or AI lead](WORKSHOP.md#how-we-use-spark)
+**Already signed in?** Write a message in **Colab**. Click **Create task** under it. You’ll find it on the **Board**.
+
+[Install Spark](../README.md#start-here) · [Work with a human or AI lead](WORKSHOP.md#how-we-use-spark) · [Terminal commands](CLIENT.md)
 
 ## Join or invite
 
@@ -30,8 +32,7 @@ To invite someone as owner, open **Team → Create invitation**. Copy the code b
 ## Where did we leave it?
 
 - **Board** lists tasks by status. Use **What’s new** to catch up.
-- **Live Galaxy → Find work** searches by title, contributor or task number. Select a group. **Activity** shows the timeline. **Results** shows submissions and decisions. **Open task** returns to the workspace.
-- Star a group and choose **Find ideas → Start here**. **While you were away** uses the reading position saved in this browser.
+- Prefer a map? [Live Galaxy](GALAXY.md#move-around) shows the same tasks. **Find work** searches by title, contributor or task number.
 - **Memory → Notebook** keeps notes private from teammates until you share them. **Graph + Chimera** searches accessible sources. Open the source to check a suggestion.
 
 Everyone in this installation can see shared tasks, files, messages and shared notes. The host can access the underlying files. Use **Help** at the top of the workspace for a quick reference.

@@ -27,19 +27,17 @@ FIELDS = {
 
 
 def example():
-    """A fixed counterexample. No workspace information enters this exercise."""
+    """A short example. No workspace information enters this exercise."""
     return dict(
-        question="Can four sealed boxes fit in two crates?",
-        excerpt="The boxes weigh 6, 6, 6 and 2 kg. Each crate holds at most 10 kg. Space is ample.",
-        first="Estimate how many crates we need by weight.",
-        second="Make an actual packing plan.",
+        question="Why do I have to turn dark mode on every morning?",
+        excerpt="I pick dark mode at night. Next morning I open the same page and it’s bright again.",
+        first="Follow the computer",
+        second="Remember my choice",
     ), {
-        Role.FIRST: "6 + 6 + 6 + 2 = 20 kg. Two crates have 20 kg of capacity, so two look sufficient.",
-        Role.SECOND: "Pack 6 + 2 kg in one crate. The other two boxes weigh 12 kg together. I need three crates.",
-        Role.CHALLENGE: "Total capacity gives a lower bound. No pair of 6 kg boxes fits in one 10 kg crate. "
-                        "The three heavy boxes need three different crates, whatever order we try.",
-        Role.HANDOFF: "Bring three crates. Pack 8, 6 and 6 kg. Check that the boxes must stay sealed. "
-                      "If splitting the contents is allowed, try two loads of 10 kg instead.",
+        Role.FIRST: "My computer switches to light mode at sunrise. The page could follow it.",
+        Role.SECOND: "I like my computer light and this page dark. Save my choice in this browser.",
+        Role.CHALLENGE: "Set the computer to light. Pick dark on the page. Close the tab and open it again.",
+        Role.HANDOFF: "Keep the page dark. Follow the computer only until I pick a theme myself.",
     }
 
 

@@ -1,8 +1,10 @@
 # Spark
 
-Spark is a self-hosted workshop for small teams. Turn a chat message into a task, compare proposed fixes and keep the evidence with the decision.
+Spark is a workshop you host yourself. Write down an idea, split it into tasks and see who’s doing what.
 
-Want a second opinion? Give two people or models the same problem. Give only one of them the notes from last time.
+**[Try the demo](examples/first-idea.html)**. Open `examples/first-idea.html` in your browser after unzipping Spark. Type one idea and add the first thing you’d try. Nothing to install.
+
+The demo is a list. In Spark you can use the Board, explore the [Galaxy](docs/GALAXY.md), work in a [terminal](docs/CLIENT.md) or [build your own view](examples/README.md).
 
 **v0.1 alpha** · [Install](#start-here) · [Join a workshop](docs/USAGE.md#join-or-invite) · [How we use Spark](#how-we-use-spark) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Distribution status](NOTICE.md)
 
