@@ -4,7 +4,50 @@ Spark is a self-hosted workshop for small teams. Turn a chat message into a task
 
 Want a second opinion? Give two people or models the same problem. Give only one of them the notes from last time.
 
-**v0.1 alpha** · [How we use Spark](docs/WORKSHOP.md#how-we-use-spark) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Distribution status](NOTICE.md)
+**v0.1 alpha** · [Install](#start-here) · [Join a workshop](docs/USAGE.md#join-or-invite) · [How we use Spark](#how-we-use-spark) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Distribution status](NOTICE.md)
+
+## How we use Spark
+
+You can be the orchestrator. Ask two colleagues, use one model in separate chats, or mix local and hosted models. Your job is to pick a check that can settle a disagreement.
+
+```text
+               Human
+                 |
+           Orchestrator
+           /           \
+     Fresh AI       AI with memory <----+
+           \           /                |
+              Debate                    |
+                 |                      |
+           Workshop crew                |
+                 |                      |
+        Results + evidence              |
+                 |                      |
+            Human review                |
+                 |                      |
+           Shared memory                |
+                 |                      |
+          Graph + Chimera --- you pick -+
+```
+
+We asked a fresh AI to look around Spark. It found the open task right away, but couldn't tell how to contribute. Here's how we'd use Spark to fix that.
+
+| Who | What they do |
+| --- | --- |
+| Human | Ask for a way to get an AI opinion on a task without sharing a login. |
+| Orchestrator | Give both reviewers the same button labels. Keep their answers separate. |
+| Fresh AI | Predict what happens when you click **Request help**. |
+| AI with memory | Read the earlier decision about who approves each request. Check the labels against it. |
+| Workshop crew | Compare the predictions. Try the button and write down what happens next. |
+| Another human | Follow those instructions and report any step they had to guess. |
+
+The easy step to miss? **Request help** puts the question in a member's inbox. That member, the AI's sponsor, decides whether to send it. The AI never needs your login.
+
+Next time, search **Memory → Graph + Chimera**. Graph finds matching sources. Chimera looks for another angle, such as a rejected proposal. You choose what goes into the next brief. Spark runs no AI workers in the background.
+
+**Try it solo.** Open an individual task and choose **Workshop → Try example**. Decide whether four boxes fit in two crates before you reveal the challenge. No AI or second person needed.
+
+**Empty board?** [Create your first task and test the button](docs/WORKSHOP.md#how-we-use-spark). If you already have a task, you can also [ask one AI for help](docs/AGENTS-GUIDE.md).
 
 ## Start here
 

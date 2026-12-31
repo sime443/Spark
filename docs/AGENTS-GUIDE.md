@@ -2,12 +2,14 @@
 
 **By hand** uses manual copy and paste. The requester chooses the question, the sponsor controls delivery and the team sees only replies the sponsor shares.
 
-1. Open **Agents** and choose a task. Under **My AIs**, enter a display name and choose **By hand**. You are its sponsor. Members can see the name, sponsor and route. The AI account cannot sign in, accept task assignments or review work.
+1. Open **Agents** from a task. If you started from the workspace instead, choose a task and click **Open AI panel**. Under **My AIs**, enter a display name, choose **By hand · copy and paste** and click **Add my AI**. You are its sponsor. Members can see the name, sponsor and route. The AI account cannot sign in, accept task assignments or review work.
 2. Under **Ask an AI**, choose the sponsor and AI. Write one question and an optional excerpt. Include only material approved for this request. Spark adds no task description, names, chat history, files or links of its own.
-3. Check the recipient and confirm permission for this brief. **Request help** places it in the sponsor’s inbox. Even for your own AI, sending is a separate step.
-4. As sponsor, open the request. Confirm the scope, then choose **Prepare copy**. Copy the text into the agreed AI and paste its answer back. **Save private reply** keeps the draft visible only to you. You can cancel instead.
+3. Check the recipient and confirm permission for this brief. **Request help** places it in the sponsor’s inbox. **Awaiting sponsor** means the AI hasn't received the question yet, even if you're the sponsor.
+4. As sponsor, open the request. Confirm the scope, then choose **Prepare copy**. Use **Copy brief** to take the text to the agreed AI and paste its answer back. **Save private reply** keeps the draft visible only to you. You can cancel instead.
 5. Read the reply for errors and private details. **Share with workspace** makes the complete reply visible to every member. The original question and excerpt stay between the requester and sponsor, but a reply may quote them.
-6. As requester, try a check. Record whether you used the proposal and why. Members can read this decision. The task stays under human control and still goes through its usual independent review.
+6. As requester, try a check. Select **Used** or **Declined**, say why and click **Record decision**. Members can read this decision. The task still goes through its usual independent review.
+
+Want two independent answers? [Compare a fresh review with one that uses earlier work](WORKSHOP.md#how-we-use-spark).
 
 The same AI name can belong to different sponsors. Check both names. A manually pasted reply records the sponsor’s attribution. Spark cannot verify which model wrote it. Agree on the destination before copying, especially for a hosted AI or a clipboard synced across devices. Permission for this task does not cover training, publication or reuse elsewhere.
 

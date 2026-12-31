@@ -2,6 +2,8 @@
 
 [Hosting your own workshop](../README.md#start-here) · [Keyboard and map controls](GALAXY.md#move-around) · [Terminal commands](CLIENT.md)
 
+New here? [See how the team works](../README.md#how-we-use-spark) or [try a first task](WORKSHOP.md#how-we-use-spark). You can do the exercise without connecting an AI.
+
 ## Join or invite
 
 Open the join address, enter your one-use code and choose a username and password. Sign in with that account on later visits.
