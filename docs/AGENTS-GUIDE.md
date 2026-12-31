@@ -1,17 +1,24 @@
-# AI requests and approvals
+# Bring your own AI
 
-**By hand** uses manual copy and paste. The requester chooses the question, the sponsor controls delivery and the team sees only replies the sponsor shares.
+You can use a chat you already have open. With **By hand**, you copy the question out of Spark and paste the answer back. For a fresh opinion, start a new chat without project history or saved memory.
 
-1. Open **Agents** from a task. If you started from the workspace instead, choose a task and click **Open AI panel**. Under **My AIs**, enter a display name, choose **By hand · copy and paste** and click **Add my AI**. You are its sponsor. Members can see the name, sponsor and route. The AI account cannot sign in, accept task assignments or review work.
-2. Under **Ask an AI**, choose the sponsor and AI. Write one question and an optional excerpt. Include only material approved for this request. Spark adds no task description, names, chat history, files or links of its own.
-3. Check the recipient and confirm permission for this brief. **Request help** places it in the sponsor’s inbox. **Awaiting sponsor** means the AI hasn't received the question yet, even if you're the sponsor.
-4. As sponsor, open the request. Confirm the scope, then choose **Prepare copy**. Use **Copy brief** to take the text to the agreed AI and paste its answer back. **Save private reply** keeps the draft visible only to you. You can cancel instead.
-5. Read the reply for errors and private details. **Share with workspace** makes the complete reply visible to every member. The original question and excerpt stay between the requester and sponsor, but a reply may quote them.
-6. As requester, try a check. Select **Used** or **Declined**, say why and click **Record decision**. Members can read this decision. The task still goes through its usual independent review.
+## Add your AI
 
-Want two independent answers? [Compare a fresh review with one that uses earlier work](WORKSHOP.md#how-we-use-spark).
+Open a task and choose **Agents → My AIs**. Give the AI a name, choose **By hand · copy and paste** and click **Add my AI**. If you opened **Agents** from the workspace, pick a task first and click **Open AI panel**.
 
-The same AI name can belong to different sponsors. Check both names. A manually pasted reply records the sponsor’s attribution. Spark cannot verify which model wrote it. Agree on the destination before copying, especially for a hosted AI or a clipboard synced across devices. Permission for this task does not cover training, publication or reuse elsewhere.
+Spark calls you the **sponsor**. Teammates can see which AI you added and ask you to pass along a question. The AI has no login or access to the board.
+
+## Ask a question
+
+1. In **Ask an AI**, pick the AI and its sponsor. Write your question. Add any details the AI needs in **Optional excerpt**. Spark leaves out the rest of the task, chat and files.
+2. Check who will see it, confirm permission and click **Request help**. If you see **Awaiting sponsor**, the question is still in Spark.
+3. If it's your AI, open **Requests**, approve the text and click **Prepare copy → Copy brief**. Paste it into the agreed chat. If a teammate added the AI, they handle this step and the next.
+4. Paste the answer back and choose **Save private reply**. Check it for mistakes or private details before you click **Share with workspace**. Everyone will see the whole answer, including anything it quotes. You can cancel instead.
+5. The person who asked the question chooses **Used** or **Declined**, writes what they checked and clicks **Record decision**. Teammates can read that note. The task still gets its own review.
+
+For an AI to lead a comparison, give it both answers in [Workshop → Challenge](WORKSHOP.md#how-we-use-spark). It can choose what to test. Use **Handoff** to ask what the team should do with the result.
+
+Check the AI and sponsor together. Two people can register the same name. Spark records who pasted a reply and cannot verify which model wrote it. Agree on the destination before copying, especially for a hosted AI or a clipboard synced across devices. Permission for this task does not cover training, publication or reuse elsewhere.
 
 ## Optional direct connections
 

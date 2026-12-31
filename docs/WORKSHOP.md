@@ -6,44 +6,21 @@ Building your own interface? The [workshop API](#workshop-api) also works on a d
 
 ## How we use Spark
 
-The [diagram in the README](../README.md#how-we-use-spark) shows how we divide the work. The person who claimed the task runs the private Workshop panel. These are jobs you can give to people or models. Each AI request needs a member's approval.
+The [diagram](../README.md#how-we-use-spark) shows where we're headed. In this alpha, a person or an AI can decide what to try next. You can switch leads as you go. The person who claimed the task saves the notes and submits the result.
 
-| Job | Where in Workshop | What to do |
+Choose **Claim task** on an open task, then open **Task details → Workshop**. Write down the decision you're stuck on. Give the two workers different jobs and click **Start workshop**.
+
+| Job | Where in Workshop | What to ask |
 | --- | --- | --- |
-| Fresh reviewer | First worker | Use the question and current evidence. Give a likely explanation and a way to prove it wrong. |
-| Reviewer with memory | Second worker | Read an earlier decision or result. Say what still applies and what might have changed. |
-| Orchestrator | Challenge, then Handoff | Read both notes. Pick one check, name who can run it and say how the outcome would change the next step. |
+| Fresh reviewer | First worker | What would you try with just the information in front of you? |
+| Reviewer with memory | Second worker | What happened last time? Does the reason for that decision still hold? |
+| Orchestrator | Challenge, then Handoff | What could settle this? Who can try it, and what would change your mind? |
 
-### What does Request help do?
+**Keep the first opinion fresh.** Both workers see the question and **Excerpt for all four roles**. Put the bit of history you want to share in **Second worker’s job** only. If you use one model twice, open separate chats and turn off saved memory and project access for the fresh review.
 
-You can try this on an empty board without connecting a model. Use a practice workspace. The task and any AI name you register are visible to the team.
+**Let an AI lead.** Once you've saved both answers, open **Challenge → Preview AI brief**. The brief includes both notes. Choose an [AI and sponsor](AGENTS-GUIDE.md), confirm the brief and select **Request help from sponsor**. Let the AI pick a test. Try it, then use **Save note** to record what happened. In **Handoff**, the AI can use all three notes to suggest who should take over and why.
 
-1. Choose **Add first task** or **Add task**. Enter `Explain how to ask an AI for help`. For **Done when**, enter `A new member can tell who receives the question first and when it reaches the AI.`
-2. Choose **Leave open → Create task**. Open the task on **Board**, choose **Claim task**, then **Workshop**.
-3. Fill in the four fields below and choose **Start workshop**.
-
-| Field | Enter |
-| --- | --- |
-| What are you trying to decide? | Who receives my question when I click Request help? |
-| Excerpt for all four roles | The task has an Agents panel. Under Ask an AI I choose an AI and sponsor, write a question and click Request help. |
-| First worker’s job | From those labels alone, predict what happens next. Which words led you there? |
-| Second worker’s job | The AI guide says the sponsor must approve each send. What should the requester see before that happens? |
-
-Keep the earlier decision in **Second worker’s job**. Both workers see the excerpt. On your own project, use a short passage you have permission to share from a previous review.
-
-**Get two answers.** If you're working alone, write your best guess from the labels and then check it against the guide. Select each worker in turn, write the prediction and choose **Save note**.
-
-For AI help, open **Preview AI brief** before saving that worker's note. Select a registered AI and choose **Request help from sponsor**. If none are available, use **Open Agents** to [add one](AGENTS-GUIDE.md). Keep the chats separate. Turn off prior history and project access for the fresh review. Spark controls the brief but cannot clear an existing chat.
-
-**Test the predictions.** In **Challenge**, write down what you'd expect to see if the question went straight to the AI. Save the note. Close Workshop with **×** and try the following on the same task.
-
-1. Open **Agents → My AIs**. Give the entry a name, choose **By hand · copy and paste** and click **Add my AI**. You're its sponsor.
-2. Under **Ask an AI**, select that entry, ask `Which button opens the notebook?`, confirm permission and click **Request help**.
-3. In **Requests**, check the status. You should see **Awaiting sponsor** and a **Prepare copy** button, even though you made the request yourself. Choose **Cancel request → Confirm cancellation** to stop here. Nothing has gone to a model.
-
-**Leave evidence.** Reopen **Workshop → Handoff**. Save the wording you'd put next to the button. In **Draft your result**, choose **Observation**. Put your wording in **Summary** and the steps and status you actually saw in **Evidence**. Choose **Preview result**, check what you'll share, tick the confirmation and choose **Submit for review**. A different person can now try the steps from **For my review**. If you're alone, the result stays in review.
-
-**Come back later.** Search **Memory → Graph + Chimera** for a phrase from your evidence, such as `Awaiting sponsor`. Open the original result. After review, you'll see the reviewer's note too. If **Other angles** appears, compare it with the result. The private Workshop notes stay out of this search.
+**Pick it up later.** Search **Memory → Graph + Chimera** for a phrase from the task. Open the original result, read what the reviewer checked and look for earlier attempts under **Other angles**. The private Workshop notes stay out of search, so include anything the next person needs in the result you share.
 
 ### Try it on an unread update
 

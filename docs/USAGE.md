@@ -2,7 +2,7 @@
 
 [Hosting your own workshop](../README.md#start-here) · [Keyboard and map controls](GALAXY.md#move-around) · [Terminal commands](CLIENT.md)
 
-New here? [See how the team works](../README.md#how-we-use-spark) or [try a first task](WORKSHOP.md#how-we-use-spark). You can do the exercise without connecting an AI.
+[Start your first task](../README.md#your-first-task) · [Work with a human or AI lead](WORKSHOP.md#how-we-use-spark)
 
 ## Join or invite
 

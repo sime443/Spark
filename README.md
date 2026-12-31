@@ -8,46 +8,47 @@ Want a second opinion? Give two people or models the same problem. Give only one
 
 ## How we use Spark
 
-You can be the orchestrator. Ask two colleagues, use one model in separate chats, or mix local and hosted models. Your job is to pick a check that can settle a disagreement.
+**A human or an AI can lead the workshop.** We call that role the orchestrator. Whoever takes the lead decides what to try next and who could help.
+
+### The loop we're building
+
+You should be able to go home without writing tomorrow's instructions. We want an AI orchestrator to pick up unfinished work on its own, bring in the crew and get the result checked while you're away.
 
 ```text
-               Human
-                 |
-           Orchestrator
-           /           \
-     Fresh AI       AI with memory <----+
-           \           /                |
-              Debate                    |
-                 |                      |
-           Workshop crew                |
-                 |                      |
-        Results + evidence              |
-                 |                      |
-            Human review                |
-                 |                      |
-           Shared memory                |
-                 |                      |
-          Graph + Chimera --- you pick -+
+        New idea or unfinished work
+                     |
+          Orchestrator (human or AI) <----+
+              /              \            |
+        Fresh AI         AI with memory   |
+              \              /            |
+                   Debate                 |
+                     |                    |
+               Workshop crew              |
+                     |                    |
+            Results + evidence            |
+                     |                    |
+             Independent review           |
+                     |                    |
+                Shared memory             |
+                     |                    |
+               Graph + Chimera -----------+
 ```
 
-We asked a fresh AI to look around Spark. It found the open task right away, but couldn't tell how to contribute. Here's how we'd use Spark to fix that.
+Graph finds earlier work. Chimera looks for another angle. The orchestrator decides which memories to pass on and can disagree with both tools.
 
-| Who | What they do |
-| --- | --- |
-| Human | Ask for a way to get an AI opinion on a task without sharing a login. |
-| Orchestrator | Give both reviewers the same button labels. Keep their answers separate. |
-| Fresh AI | Predict what happens when you click **Request help**. |
-| AI with memory | Read the earlier decision about who approves each request. Check the labels against it. |
-| Workshop crew | Compare the predictions. Try the button and write down what happens next. |
-| Another human | Follow those instructions and report any step they had to guess. |
+How much memory is enough? The next lead should be able to tell what you wanted, where the last attempt got stuck and how to check the next one.
 
-The easy step to miss? **Request help** puts the question in a member's inbox. That member, the AI's sponsor, decides whether to send it. The AI never needs your login.
+### Your first task
 
-Next time, search **Memory → Graph + Chimera**. Graph finds matching sources. Chimera looks for another angle, such as a rejected proposal. You choose what goes into the next brief. Spark runs no AI workers in the background.
+**In this alpha**, an AI can plan the work and weigh the answers. A team member still sends each request and submits the result. A different person reviews it.
 
-**Try it solo.** Open an individual task and choose **Workshop → Try example**. Decide whether four boxes fit in two crates before you reveal the challenge. No AI or second person needed.
+**Starting something?** Write it in **Colab**. Click **Create task** under the message. In **Done when**, say how a teammate could tell it worked.
 
-**Empty board?** [Create your first task and test the button](docs/WORKSHOP.md#how-we-use-spark). If you already have a task, you can also [ask one AI for help](docs/AGENTS-GUIDE.md).
+**Joining a team?** Go to **Board → Open**. Pick something you want to work on and click **Claim task**. **Original message** takes you back to the conversation if the task started there.
+
+If you're torn between two approaches, open [Workshop](docs/WORKSHOP.md#how-we-use-spark). Give one reviewer the earlier notes and let the other take a fresh look. You can use the same model in separate chats.
+
+[Bring your own AI](docs/AGENTS-GUIDE.md) · [Work with a teammate](docs/USAGE.md#get-something-moving)
 
 ## Start here
 
