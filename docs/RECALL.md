@@ -2,6 +2,20 @@
 
 **Graph** ranks matching sources. **Chimera** adds candidates from related records and explicit replies. The browser’s **Memory → Graph + Chimera** and the [data API](API.md#local-memory) use the same Python policy. The planner and Observer have separate policies.
 
+## How search evolves
+
+When you hit **Reply**, you leave a useful clue. Spark knows which earlier message you were answering. Can it find that message again from your words alone?
+
+On each search, Spark rebuilds an index from the records you can see. It replays them in order. For each linked reply to an earlier visible message or shared note, Graph and Chimera rank the older records before Spark reveals the reply link. A mention, a like or an assignment doesn’t count as a reply.
+
+Each tool tries six sets of weights. One might favor rare words, another recent messages. After eight replies, Spark keeps the current leader unless the best challenger beats it on at least two replies and gains at least half a point overall. Finding the source first earns one point, second earns half, down to a fifth for fifth place. A miss earns zero.
+
+Two new variations replace the two lowest-ranked challengers. Each mixes the leader’s weights with another survivor’s and changes one weight. The next eight replies put them to the test.
+
+The shared history persists. The weights live for one search. Two teams running the same code can get different results because their histories differ. Finding the right message tells you who replied to what. You still have to check whether the advice worked.
+
+[How Spark selects records](../hive/hiveapp/recall.py) · [Selection and mutation](../hive/hiveapp/recall_engine.py) · [Compare rules offline](../laboratory/README.md#try-a-different-rule)
+
 ## Compare three searches offline
 
 Run with `python -B -S` from `hive/`. No database or model is required.

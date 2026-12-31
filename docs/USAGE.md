@@ -1,8 +1,6 @@
 # Using Spark
 
-**Just looking?** Open [the demo](../examples/first-idea.html) from your copy of Spark. Type an idea, click **Start**, then add a task. The list clears when you reload.
-
-**Already signed in?** Write a message in **Colab**. Click **Create task** under it. You’ll find it on the **Board**.
+Write a message in **Colab**. Click **Create task** under it. You’ll find it on the **Board**.
 
 [Install Spark](../README.md#start-here) · [Work with a human or AI lead](WORKSHOP.md#how-we-use-spark) · [Terminal commands](CLIENT.md)
 
@@ -28,6 +26,14 @@ To invite someone as owner, open **Team → Create invitation**. Copy the code b
 | Revise work | Open the same task, read the feedback and submit the revision. Previous submissions stay in the task history. |
 
 “Works on my machine” gets a lot more useful if you include which machine and what you ran.
+
+## Build on earlier work
+
+**Try a different idea.** Open an unfinished task and choose **Branch**. Give the alternative its own title. If you’re comparing two fixes, use the same **Done when** check for both. The original task keeps its owner and status.
+
+**Keep the useful part.** When you submit a result, say what you tried and when it failed. Someone else may be able to reuse the test even if the fix fell short.
+
+**Show where it came from.** On a task you can edit, choose **Link**, pick an accepted solution from another task and fill in **How did this help?** Click **Connect**. If the useful part came from a failed attempt, point to that task in **Discuss** and explain why it matters now.
 
 ## Where did we leave it?
 

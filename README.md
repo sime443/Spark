@@ -2,11 +2,19 @@
 
 Spark is a workshop you host yourself. Write down an idea, split it into tasks and see who’s doing what.
 
-**[Try the demo](examples/first-idea.html)**. Open `examples/first-idea.html` in your browser after unzipping Spark. Type one idea and add the first thing you’d try. Nothing to install.
+Work from the Board, explore the [Galaxy](docs/GALAXY.md), use a [terminal](docs/CLIENT.md) or [build your own view](examples/README.md).
 
-The demo is a list. In Spark you can use the Board, explore the [Galaxy](docs/GALAXY.md), work in a [terminal](docs/CLIENT.md) or [build your own view](examples/README.md).
+**v0.1 alpha** · [Install](#start-here) · [Join a workshop](docs/USAGE.md#join-or-invite) · [How Spark evolves](#how-spark-evolves) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Distribution status](NOTICE.md)
 
-**v0.1 alpha** · [Install](#start-here) · [Join a workshop](docs/USAGE.md#join-or-invite) · [How we use Spark](#how-we-use-spark) · [User guide](docs/USAGE.md) · [API v1](docs/API.md) · [Distribution status](NOTICE.md)
+## How Spark evolves
+
+The next person can throw away your fix and keep the test that proved it wrong.
+
+If you disagree on a fix, [branch the task](docs/USAGE.md#build-on-earlier-work) and try both. Record what worked, what broke and why. When a later task uses part of that work, link it back so the next person can follow the decision.
+
+**Graph** finds earlier work. **Chimera** looks for another angle, including objections and dead ends. Each time you search, they replay the replies you can see and [test different ways to rank the results](docs/RECALL.md#how-search-evolves).
+
+We want teams to use Spark to improve Spark itself. You can already [change a search rule and compare it with the original](laboratory/README.md#try-a-different-rule). People decide what ships.
 
 ## How we use Spark
 
@@ -36,9 +44,7 @@ You should be able to go home without writing tomorrow's instructions. We want a
                Graph + Chimera -----------+
 ```
 
-Graph finds earlier work. Chimera looks for another angle. The orchestrator decides which memories to pass on and can disagree with both tools.
-
-How much memory is enough? The next lead should be able to tell what you wanted, where the last attempt got stuck and how to check the next one.
+The orchestrator can pass on a useful memory, question it or leave it out. A fresh reviewer can still spot a mistake the whole team picked up from the same note.
 
 ### Your first task
 
