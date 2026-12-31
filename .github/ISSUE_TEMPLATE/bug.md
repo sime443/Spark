@@ -6,7 +6,7 @@ labels: ''
 assignees: ''
 ---
 
-If private information or an access boundary might be involved, use the private contact described in SECURITY.md. Do not post the details here.
+If the problem could expose private information or give someone unintended access, [report it privately](https://github.com/sime443/Spark/security/advisories/new). Do not post the details here.
 
 ## What were you trying to do?
 

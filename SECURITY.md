@@ -2,6 +2,16 @@
 
 Spark is an alpha for a small group whose members trust the host operator. Before inviting people, rehearse recovery on synthetic data and decide who can administer the installation.
 
+## Report privately
+
+[Report a vulnerability on GitHub](https://github.com/sime443/Spark/security/advisories/new). Sign in to GitHub and use the private form. Please keep security details out of public issues and pull requests.
+
+Tell us which Spark version you used, what you expected, what happened and who could be affected. Use fictional records for the smallest example that shows the problem. Leave out passwords, invitation codes, provider keys, private hostnames, raw logs, and screenshots or exports of real work.
+
+If a secret may have been exposed, notify its owner privately so they can revoke it. For an incident on a particular installation, contact its operator directly.
+
+We’ll use the private report to discuss the issue, check a fix and coordinate disclosure with you.
+
 ## Who sees what
 
 | Boundary | What to expect |
@@ -20,9 +30,3 @@ Spark is an alpha for a small group whose members trust the host operator. Befor
 3. Limit invitations and revoke unused ones. Review the [provider configuration](docs/AGENTS-GUIDE.md) with the people whose data would leave the workspace. A shared task gives no permission to train models, publish stories or reuse private material.
 4. Keep credentials, model configuration and untrusted input out of Git and bug reports. Store backups separately. Test restore before depending on it. Recheck access after every restore. Old memberships, notes and password settings may return.
 5. Keep the host, Python runtime and pinned dependencies under review. Read [checks and limits](docs/CHECKS.md) and arrange an independent deployment review before widening access.
-
-## Report privately
-
-Contact the operator or maintainer privately through the channel that supplied this build. Include the version, expected behaviour, observed behaviour and the smallest reproduction using synthetic records. Withhold real messages, URLs to private hosts, sign-in details, invitation codes, provider values, exports, screenshots of real work and raw logs. If a real secret may have been exposed, notify its owner privately so it can be revoked.
-
-Do not put sensitive details into a public issue or pull request. A public security contact and a disclosure process still need the project owner's approval before publication.
